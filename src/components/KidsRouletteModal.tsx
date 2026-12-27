@@ -282,7 +282,7 @@ export function KidsRouletteModal({
                 id="kids-roulette-title"
                 className="font-editorial text-base font-bold text-stone-900 sm:text-lg dark:text-stone-100"
               >
-                童遊靈感轉盤
+                來趣轉盤
               </h2>
               <p className="text-[11px] text-stone-500 dark:text-stone-400">
                 結合即時天氣 × 台股氣氛 × 台灣時事 × 日期，幫全家決定下一站
@@ -294,7 +294,7 @@ export function KidsRouletteModal({
             id="close-roulette-modal"
             type="button"
             onClick={onClose}
-            aria-label="關閉靈感轉盤"
+            aria-label="關閉來趣轉盤"
             className="rounded-full p-2 text-stone-500 transition hover:bg-[#F3EDE2] hover:text-stone-800 dark:hover:bg-stone-800 dark:hover:text-stone-200"
           >
             <X className="h-5 w-5" />
@@ -481,7 +481,7 @@ export function KidsRouletteModal({
                     viewBox="0 0 300 300"
                     className="h-full w-full drop-shadow-lg"
                     role="img"
-                    aria-label="童遊台灣親子靈感轉盤"
+                    aria-label="童遊台灣來趣轉盤"
                   >
                     <circle
                       cx="150"
@@ -554,7 +554,7 @@ export function KidsRouletteModal({
                       fontSize="13.5"
                       fontWeight="800"
                     >
-                      童遊
+                      來趣
                     </text>
                   </svg>
                 </div>
@@ -570,7 +570,7 @@ export function KidsRouletteModal({
                   {spinning ? (
                     <>
                       <Loader2 className="h-4 w-4 animate-spin" />
-                      <span>轉動靈感中...</span>
+                      <span>來趣轉動中...</span>
                     </>
                   ) : currentPick ? (
                     <>

@@ -125,7 +125,7 @@ export function Header({
               className="hidden items-center gap-1.5 rounded-full bg-[#E86A33] px-3.5 py-1.5 text-xs font-bold text-white shadow-xs transition hover:bg-[#D45822] md:inline-flex"
             >
               <Sparkles className="h-3.5 w-3.5" />
-              <span>靈感轉盤</span>
+              <span>來趣轉盤</span>
             </button>
 
             {/* Pocket List */}

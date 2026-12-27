@@ -426,7 +426,7 @@ export function FilterBar({
             className="inline-flex items-center gap-1 rounded-full bg-[#E86A33] px-3 py-1 text-[11px] font-bold text-white shadow-2xs transition hover:bg-[#D45822]"
           >
             <Sparkles className="h-3 w-3" />
-            <span>靈感轉盤</span>
+            <span>來趣轉盤</span>
           </button>
         </div>
       </div>
