@@ -1,6 +1,7 @@
 import {
   AGE_GROUP_META,
   QUICK_TAG_META,
+  TAIWAN_REGIONS,
   type Coordinates,
   type FilterState,
   type Spot,
@@ -22,6 +23,10 @@ export function filterAndSortSpots(
   userLocation: Coordinates | null,
 ): SpotWithDistance[] {
   const q = normalizeQuery(filters.query);
+  const regionCitySet =
+    filters.region !== '全部'
+      ? new Set(TAIWAN_REGIONS.find((r) => r.key === filters.region)?.cities ?? [])
+      : null;
 
   const matched: SpotWithDistance[] = [];
 
@@ -30,7 +35,12 @@ export function filterAndSortSpots(
       continue;
     }
 
-    if (filters.city !== '全部' && spot.city !== filters.city) {
+    if (filters.city !== '全部') {
+      if (spot.city !== filters.city) continue;
+      if (filters.district !== '全部' && spot.district !== filters.district) {
+        continue;
+      }
+    } else if (regionCitySet && !regionCitySet.has(spot.city)) {
       continue;
     }
 

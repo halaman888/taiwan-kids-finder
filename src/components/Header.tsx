@@ -61,7 +61,7 @@ export function Header({
                 type="search"
                 value={query}
                 onChange={(e) => onQueryChange(e.target.value)}
-                placeholder="搜尋景點、縣市、雨天備案、球池、親子天下..."
+                placeholder="搜尋縣市、行政區、景點或關鍵字（如：台中、士林、球池）..."
                 aria-label="搜尋台灣親子景點"
                 className="w-full rounded-full border border-[#DFD5C0] bg-white py-2.5 pl-10 pr-9 text-sm text-stone-800 placeholder:text-stone-400 shadow-xs transition focus:border-[#E86A33] focus:outline-none focus:ring-2 focus:ring-[#E86A33]/20 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-100 dark:placeholder:text-stone-500"
               />

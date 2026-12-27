@@ -16,7 +16,9 @@ import { buildSuggestSpotIssueUrl } from './utils/links';
 
 const INITIAL_FILTERS: FilterState = {
   query: '',
+  region: '全部',
   city: '全部',
+  district: '全部',
   category: '全部',
   onlyRating4Plus: false,
   onlyEndorsed: false,
@@ -46,6 +48,17 @@ export function App() {
     }
     return counts;
   }, [allSpots]);
+
+  const districtCounts = useMemo(() => {
+    if (filters.city === '全部') return [];
+    const counts = new Map<string, number>();
+    for (const spot of allSpots) {
+      if (spot.city === filters.city && spot.district) {
+        counts.set(spot.district, (counts.get(spot.district) ?? 0) + 1);
+      }
+    }
+    return Array.from(counts.entries()).sort((a, b) => b[1] - a[1]);
+  }, [allSpots, filters.city]);
 
   const filteredSpots = useMemo(
     () => filterAndSortSpots(allSpots, filters, bookmarkedIds, coords),
@@ -129,6 +142,7 @@ export function App() {
           onChange={setFilters}
           onReset={handleResetFilters}
           cityCounts={cityCounts}
+          districtCounts={districtCounts}
           resultCount={filteredSpots.length}
           totalCount={allSpots.length}
           geoStatus={geoStatus}

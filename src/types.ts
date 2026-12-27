@@ -56,9 +56,13 @@ export type AgeFilterKey = '0-3' | '3-6' | '7+';
 
 export type ViewMode = 'list' | 'map';
 
+export type TaiwanRegion = '全部' | '北部' | '中部' | '南部' | '東部' | '離島';
+
 export interface FilterState {
   query: string;
+  region: TaiwanRegion;
   city: string;
+  district: string;
   category: '全部' | SpotCategory;
   onlyRating4Plus: boolean;
   onlyEndorsed: boolean;
@@ -72,6 +76,39 @@ export interface Coordinates {
   lat: number;
   lng: number;
 }
+
+export const TAIWAN_REGIONS: Array<{
+  key: TaiwanRegion;
+  label: string;
+  cities: string[];
+}> = [
+  { key: '全部', label: '全台', cities: [] },
+  {
+    key: '北部',
+    label: '北部',
+    cities: ['臺北市', '新北市', '基隆市', '桃園市', '新竹市', '新竹縣', '宜蘭縣'],
+  },
+  {
+    key: '中部',
+    label: '中部',
+    cities: ['苗栗縣', '臺中市', '彰化縣', '南投縣', '雲林縣'],
+  },
+  {
+    key: '南部',
+    label: '南部',
+    cities: ['嘉義市', '嘉義縣', '臺南市', '高雄市', '屏東縣'],
+  },
+  {
+    key: '東部',
+    label: '東部',
+    cities: ['花蓮縣', '臺東縣'],
+  },
+  {
+    key: '離島',
+    label: '離島',
+    cities: ['澎湖縣', '金門縣', '連江縣'],
+  },
+];
 
 export const SPOT_CATEGORIES: Array<'全部' | SpotCategory> = [
   '全部',
