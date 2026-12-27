@@ -7,6 +7,8 @@ import { SpotCard } from './SpotCard';
 interface SpotGridProps {
   spots: SpotWithDistance[];
   bookmarkedIds: Set<string>;
+  loadingSpotId: string | null;
+  onRefreshGoogle: (spot: SpotWithDistance) => void;
   onToggleBookmark: (spotId: string) => void;
   onSelectSpot: (spot: SpotWithDistance) => void;
   onResetFilters: () => void;
@@ -17,6 +19,8 @@ const PAGE_SIZE = 18;
 export function SpotGrid({
   spots,
   bookmarkedIds,
+  loadingSpotId,
+  onRefreshGoogle,
   onToggleBookmark,
   onSelectSpot,
   onResetFilters,
@@ -74,6 +78,8 @@ export function SpotGrid({
             key={spot.id}
             spot={spot}
             isBookmarked={bookmarkedIds.has(spot.id)}
+            isRefreshingGoogle={loadingSpotId === spot.id}
+            onRefreshGoogle={onRefreshGoogle}
             onToggleBookmark={onToggleBookmark}
             onSelect={onSelectSpot}
           />

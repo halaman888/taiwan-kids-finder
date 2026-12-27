@@ -9,6 +9,7 @@ import { SpotGrid } from './components/SpotGrid';
 import { SpotMap } from './components/SpotMap';
 import { useBookmarks } from './hooks/useBookmarks';
 import { useGeolocation } from './hooks/useGeolocation';
+import { useLiveGooglePlaces } from './hooks/useLiveGooglePlaces';
 import { useSpotsCatalog } from './hooks/useSpotsCatalog';
 import { useTheme } from './hooks/useTheme';
 import type { FilterState, Spot, ViewMode } from './types';
@@ -33,15 +34,30 @@ export function App() {
   const { catalog, loading, error } = useSpotsCatalog();
   const { bookmarkedIds, count: bookmarkCount, toggleBookmark, clearBookmarks } = useBookmarks();
   const { coords, status: geoStatus, message: geoMessage, requestLocation } = useGeolocation();
+  const { liveBySpotId, loadingSpotId, errorBySpotId, refreshSpot, clearSpotError } =
+    useLiveGooglePlaces();
   const { theme, toggleTheme } = useTheme();
 
   const [filters, setFilters] = useState<FilterState>(INITIAL_FILTERS);
   const [viewMode, setViewMode] = useState<ViewMode>('list');
-  const [selectedSpot, setSelectedSpot] = useState<SpotWithDistance | null>(null);
+  const [selectedSpotId, setSelectedSpotId] = useState<string | null>(null);
   const [pocketDrawerOpen, setPocketDrawerOpen] = useState(false);
   const [rouletteOpen, setRouletteOpen] = useState(false);
 
-  const allSpots = catalog?.spots ?? [];
+  const allSpots = useMemo(() => {
+    const base = catalog?.spots ?? [];
+    if (Object.keys(liveBySpotId).length === 0) return base;
+    return base.map((spot) => {
+      const live = liveBySpotId[spot.id];
+      if (!live) return spot;
+      return {
+        ...spot,
+        rating: live.rating ?? spot.rating,
+        reviewCount: live.userRatingCount ?? spot.reviewCount,
+        liveGoogle: live,
+      };
+    });
+  }, [catalog?.spots, liveBySpotId]);
 
   const cityCounts = useMemo(() => {
     const counts = new Map<string, number>();
@@ -67,6 +83,14 @@ export function App() {
     [allSpots, filters, bookmarkedIds, coords],
   );
 
+  const selectedSpot: SpotWithDistance | null = useMemo(() => {
+    if (!selectedSpotId) return null;
+    const inFiltered = filteredSpots.find((s) => s.id === selectedSpotId);
+    if (inFiltered) return inFiltered;
+    const raw = allSpots.find((s) => s.id === selectedSpotId);
+    return raw ? { ...raw, distanceKm: null } : null;
+  }, [selectedSpotId, filteredSpots, allSpots]);
+
   const bookmarkedSpots = useMemo(() => {
     const map = new Map(allSpots.map((s) => [s.id, s]));
     const list: Spot[] = [];
@@ -87,9 +111,20 @@ export function App() {
     setFilters(INITIAL_FILTERS);
   };
 
-  const handleSelectSpotFromDrawer = (spot: Spot) => {
-    const found = filteredSpots.find((s) => s.id === spot.id);
-    setSelectedSpot(found ?? { ...spot, distanceKm: null });
+  const handleCardRefreshGoogle = (spot: SpotWithDistance) => {
+    if (spot.liveGoogle) {
+      setSelectedSpotId(spot.id);
+      return;
+    }
+    void refreshSpot(spot, false).then((res) => {
+      if (!res) {
+        setSelectedSpotId(spot.id);
+      }
+    });
+  };
+
+  const handleDetailRefreshGoogle = (spot: SpotWithDistance, forceRefresh = false) => {
+    void refreshSpot(spot, forceRefresh);
   };
 
   return (
@@ -145,8 +180,10 @@ export function App() {
             <SpotGrid
               spots={filteredSpots}
               bookmarkedIds={bookmarkedIds}
+              loadingSpotId={loadingSpotId}
+              onRefreshGoogle={handleCardRefreshGoogle}
               onToggleBookmark={toggleBookmark}
-              onSelectSpot={setSelectedSpot}
+              onSelectSpot={(s) => setSelectedSpotId(s.id)}
               onResetFilters={handleResetFilters}
             />
           )}
@@ -157,7 +194,7 @@ export function App() {
               userLocation={coords}
               bookmarkedIds={bookmarkedIds}
               onToggleBookmark={toggleBookmark}
-              onSelectSpot={setSelectedSpot}
+              onSelectSpot={(s) => setSelectedSpotId(s.id)}
             />
           )}
         </section>
@@ -193,22 +230,26 @@ export function App() {
         </div>
       </footer>
 
-      {/* Kids Roulette Modal */}
+      {/* 來趣轉盤 Modal */}
       <KidsRouletteModal
         isOpen={rouletteOpen}
         allSpots={allSpots}
         activeCity={filters.city}
         activeDistrict={filters.district}
         onClose={() => setRouletteOpen(false)}
-        onSelectSpot={handleSelectSpotFromDrawer}
+        onSelectSpot={(s) => setSelectedSpotId(s.id)}
       />
 
       {/* Detail Modal / Mobile Bottom Sheet */}
       <SpotDetailModal
         spot={selectedSpot}
         isBookmarked={selectedSpot ? bookmarkedIds.has(selectedSpot.id) : false}
+        isRefreshingGoogle={selectedSpot ? loadingSpotId === selectedSpot.id : false}
+        googleError={selectedSpot ? (errorBySpotId[selectedSpot.id] ?? null) : null}
+        onRefreshGoogle={handleDetailRefreshGoogle}
+        onDismissGoogleError={clearSpotError}
         onToggleBookmark={toggleBookmark}
-        onClose={() => setSelectedSpot(null)}
+        onClose={() => setSelectedSpotId(null)}
       />
 
       {/* Pocket List Drawer */}
@@ -221,7 +262,7 @@ export function App() {
         }
         onRemove={toggleBookmark}
         onClearAll={clearBookmarks}
-        onSelectSpot={handleSelectSpotFromDrawer}
+        onSelectSpot={(s) => setSelectedSpotId(s.id)}
         onClose={() => setPocketDrawerOpen(false)}
       />
     </div>

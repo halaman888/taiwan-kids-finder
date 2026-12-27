@@ -1,17 +1,24 @@
 import {
+  AlertCircle,
   Baby,
   Bookmark,
   Car,
   Check,
+  ChevronDown,
   Clock,
   CloudRain,
   Copy,
   ExternalLink,
   Flag,
   Footprints,
+  Globe,
+  Loader2,
   MapPin,
+  MessageSquareQuote,
   Navigation,
   Newspaper,
+  Phone,
+  RefreshCw,
   Sparkles,
   Star,
   Ticket,
@@ -28,6 +35,10 @@ import { CategoryPlaceholder } from './CategoryPlaceholder';
 interface SpotDetailModalProps {
   spot: SpotWithDistance | null;
   isBookmarked: boolean;
+  isRefreshingGoogle: boolean;
+  googleError: string | null;
+  onRefreshGoogle: (spot: SpotWithDistance, forceRefresh?: boolean) => void;
+  onDismissGoogleError: (spotId: string) => void;
   onToggleBookmark: (spotId: string) => void;
   onClose: () => void;
 }
@@ -53,15 +64,21 @@ function formatSourceLabel(source: string): string {
 export function SpotDetailModal({
   spot,
   isBookmarked,
+  isRefreshingGoogle,
+  googleError,
+  onRefreshGoogle,
+  onDismissGoogleError,
   onToggleBookmark,
   onClose,
 }: SpotDetailModalProps) {
   const [imgFailed, setImgFailed] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [showWeeklyHours, setShowWeeklyHours] = useState(false);
 
   useEffect(() => {
     setImgFailed(false);
     setCopied(false);
+    setShowWeeklyHours(false);
   }, [spot?.id]);
 
   useEffect(() => {
@@ -79,13 +96,18 @@ export function SpotDetailModal({
 
   if (!spot) return null;
 
+  const live = spot.liveGoogle;
+  const effectiveRating = live?.rating ?? spot.rating;
+  const effectiveReviewCount = live?.userRatingCount ?? spot.reviewCount;
+  const effectiveMapsUrl = live?.googleMapsUri || buildGoogleMapsUrl(spot);
+
   const categoryStyle = CATEGORY_STYLE[spot.category];
   const ageTags = spot.tags.filter((t) => t.startsWith('適合'));
   const facilityTags = spot.tags.filter((t) => !t.startsWith('適合'));
 
   const handleCopyAddress = async () => {
     try {
-      await navigator.clipboard.writeText(spot.address);
+      await navigator.clipboard.writeText(live?.formattedAddress || spot.address);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
@@ -161,6 +183,17 @@ export function SpotDetailModal({
               >
                 {spot.category}
               </span>
+              {typeof live?.openNow === 'boolean' && (
+                <span
+                  className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${
+                    live.openNow
+                      ? 'bg-emerald-600/95 text-white'
+                      : 'bg-stone-800/90 text-stone-200'
+                  }`}
+                >
+                  {live.openNow ? '目前營業中' : '目前休息'}
+                </span>
+              )}
               {spot.distanceKm !== null && (
                 <span className="rounded-full bg-[#2C6E58] px-2.5 py-0.5 text-xs font-semibold text-white">
                   距離 {formatDistanceKm(spot.distanceKm)}
@@ -177,49 +210,128 @@ export function SpotDetailModal({
         </div>
 
         {/* Scrollable Content */}
-        <div className="flex-1 space-y-5 overflow-y-auto p-5 sm:p-6">
-          {/* Rating + Direct Google Maps Bar */}
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#E7DEC9] bg-white p-4 dark:border-stone-800 dark:bg-[#23211D]">
-            <div>
-              {spot.rating !== null ? (
-                <>
-                  <div className="flex items-center gap-2">
-                    <span className="inline-flex items-center gap-1 text-lg font-extrabold text-amber-600 dark:text-amber-400">
-                      <Star className="h-5 w-5 fill-amber-500 text-amber-500" />
-                      {spot.rating.toFixed(1)}
-                    </span>
-                    {spot.reviewCount !== null && (
-                      <span className="text-sm font-medium text-stone-600 dark:text-stone-300">
-                        {spot.reviewCount.toLocaleString('zh-TW')} 則 Google 評論
+        <div className="flex-1 space-y-4 overflow-y-auto p-5 sm:p-6">
+          {/* Visible Alert Banner for Google Places API errors or business status warnings */}
+          {googleError && (
+            <div
+              role="alert"
+              className="flex items-start gap-2.5 rounded-2xl border border-amber-200 bg-amber-50 p-3.5 text-xs leading-relaxed text-amber-950 dark:border-amber-900/60 dark:bg-amber-950/50 dark:text-amber-200"
+            >
+              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
+              <div className="flex-1">
+                <p>{googleError}</p>
+                <button
+                  type="button"
+                  onClick={() => onRefreshGoogle(spot, true)}
+                  className="mt-1.5 inline-flex items-center gap-1 font-bold underline underline-offset-2"
+                >
+                  <RefreshCw className="h-3 w-3" /> 重新嘗試
+                </button>
+              </div>
+              <button
+                type="button"
+                onClick={() => onDismissGoogleError(spot.id)}
+                aria-label="關閉錯誤提示"
+                className="rounded-full p-1 hover:bg-amber-200/50"
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
+            </div>
+          )}
+
+          {live?.businessStatus === 'CLOSED_PERMANENTLY' && (
+            <div
+              role="alert"
+              className="flex items-center gap-2 rounded-2xl border border-rose-200 bg-rose-50 p-3 text-xs font-semibold text-rose-900 dark:border-rose-900 dark:bg-rose-950/60 dark:text-rose-200"
+            >
+              <AlertCircle className="h-4 w-4 shrink-0" />
+              <span>Google 地圖目前顯示此景點為「永久歇業」，出發前請務必確認。</span>
+            </div>
+          )}
+
+          {live?.businessStatus === 'CLOSED_TEMPORARILY' && (
+            <div
+              role="alert"
+              className="flex items-center gap-2 rounded-2xl border border-amber-200 bg-amber-50 p-3 text-xs font-semibold text-amber-900 dark:border-amber-900 dark:bg-amber-950/60 dark:text-amber-200"
+            >
+              <AlertCircle className="h-4 w-4 shrink-0" />
+              <span>Google 地圖目前顯示此景點為「暫停營業」，建議先查看官方最新公告。</span>
+            </div>
+          )}
+
+          {/* Rating + One-Click Live Refresh + Google Maps Bar */}
+          <div className="space-y-3 rounded-2xl border border-[#E7DEC9] bg-white p-4 dark:border-stone-800 dark:bg-[#23211D]">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                {effectiveRating !== null ? (
+                  <>
+                    <div className="flex items-center gap-2">
+                      <span className="inline-flex items-center gap-1 text-lg font-extrabold text-amber-600 dark:text-amber-400">
+                        <Star className="h-5 w-5 fill-amber-500 text-amber-500" />
+                        {effectiveRating.toFixed(1)}
                       </span>
-                    )}
-                  </div>
-                  <p className="mt-0.5 text-xs text-stone-500 dark:text-stone-400">
-                    靜態口碑紀錄更新於 {spot.ratingUpdatedAt || '近期'}（點右側看即時最新評論）
-                  </p>
-                </>
-              ) : (
-                <>
-                  <p className="text-sm font-bold text-stone-800 dark:text-stone-100">
-                    政府 Open Data 基礎景點
-                  </p>
-                  <p className="mt-0.5 text-xs text-stone-500 dark:text-stone-400">
-                    尚未收錄靜態星等，歡迎點右側至 Google 地圖查看最新評價
-                  </p>
-                </>
-              )}
+                      {effectiveReviewCount !== null && (
+                        <span className="text-sm font-medium text-stone-600 dark:text-stone-300">
+                          {effectiveReviewCount.toLocaleString('zh-TW')} 則 Google 評論
+                        </span>
+                      )}
+                      {live && (
+                        <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+                          已即時更新
+                        </span>
+                      )}
+                    </div>
+                    <p className="mt-0.5 text-xs text-stone-500 dark:text-stone-400">
+                      {live
+                        ? '已同步 Google 地圖最新評分、營業狀態與遊客評論'
+                        : `靜態口碑紀錄更新於 ${spot.ratingUpdatedAt || '近期'}（點右側一鍵更新即時評論）`}
+                    </p>
+                  </>
+                ) : (
+                  <>
+                    <p className="text-sm font-bold text-stone-800 dark:text-stone-100">
+                      政府 Open Data 基礎景點
+                    </p>
+                    <p className="mt-0.5 text-xs text-stone-500 dark:text-stone-400">
+                      點下方按鈕即可一鍵查詢最新 Google 星等、營業狀態與遊客評論
+                    </p>
+                  </>
+                )}
+              </div>
             </div>
 
-            <a
-              href={buildGoogleMapsUrl(spot)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-xl bg-[#E86A33] px-4 py-2.5 text-xs font-bold text-white shadow-xs transition hover:bg-[#D45822] sm:text-sm"
-            >
-              <Navigation className="h-4 w-4" />
-              <span>Google 地圖最新評價與導航</span>
-              <ExternalLink className="h-3.5 w-3.5 opacity-85" />
-            </a>
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                id="detail-refresh-google-btn"
+                type="button"
+                disabled={isRefreshingGoogle}
+                onClick={() => onRefreshGoogle(spot, Boolean(live))}
+                className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-[#2C6E58] bg-[#2C6E58]/10 px-3.5 py-2.5 text-xs font-bold text-[#215443] transition hover:bg-[#2C6E58] hover:text-white disabled:cursor-not-allowed disabled:opacity-60 dark:border-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-200 dark:hover:bg-emerald-700"
+              >
+                {isRefreshingGoogle ? (
+                  <>
+                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                    <span>更新 Google 評分與評論中...</span>
+                  </>
+                ) : (
+                  <>
+                    <RefreshCw className="h-3.5 w-3.5" />
+                    <span>{live ? '重新抓取 Google 評分與評論' : '一鍵更新 Google 評分與評論'}</span>
+                  </>
+                )}
+              </button>
+
+              <a
+                href={effectiveMapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#E86A33] px-3.5 py-2.5 text-xs font-bold text-white shadow-xs transition hover:bg-[#D45822]"
+              >
+                <Navigation className="h-3.5 w-3.5" />
+                <span>Google 地圖導航</span>
+                <ExternalLink className="h-3 w-3 opacity-85" />
+              </a>
+            </div>
           </div>
 
           {/* Description */}
@@ -235,11 +347,32 @@ export function SpotDetailModal({
           {/* Practical Info Grid */}
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div className="rounded-2xl border border-[#E7DEC9] bg-white p-3.5 dark:border-stone-800 dark:bg-[#23211D]">
-              <div className="flex items-center gap-1.5 text-xs font-bold text-[#2C6E58] dark:text-emerald-400">
-                <Clock className="h-3.5 w-3.5" />
-                <span>開放時間</span>
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-1.5 text-xs font-bold text-[#2C6E58] dark:text-emerald-400">
+                  <Clock className="h-3.5 w-3.5" />
+                  <span>開放時間</span>
+                </div>
+                {live?.weekdayDescriptions && live.weekdayDescriptions.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => setShowWeeklyHours((v) => !v)}
+                    className="inline-flex items-center gap-0.5 text-[11px] font-semibold text-[#2C6E58] dark:text-emerald-300"
+                  >
+                    <span>{showWeeklyHours ? '收合' : 'Google 一週時間'}</span>
+                    <ChevronDown
+                      className={`h-3 w-3 transition-transform ${showWeeklyHours ? 'rotate-180' : ''}`}
+                    />
+                  </button>
+                )}
               </div>
               <p className="mt-1 text-sm text-stone-700 dark:text-stone-200">{spot.openTime}</p>
+              {showWeeklyHours && live?.weekdayDescriptions && (
+                <ul className="mt-2 space-y-0.5 border-t border-[#EFE8DA] pt-2 text-xs text-stone-600 dark:border-stone-700 dark:text-stone-300">
+                  {live.weekdayDescriptions.map((line, i) => (
+                    <li key={i}>{line}</li>
+                  ))}
+                </ul>
+              )}
             </div>
 
             <div className="rounded-2xl border border-[#E7DEC9] bg-white p-3.5 dark:border-stone-800 dark:bg-[#23211D]">
@@ -249,6 +382,32 @@ export function SpotDetailModal({
               </div>
               <p className="mt-1 text-sm text-stone-700 dark:text-stone-200">{spot.ticketInfo}</p>
             </div>
+
+            {(live?.nationalPhoneNumber || live?.websiteUri) && (
+              <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-[#E7DEC9] bg-white p-3.5 text-xs sm:col-span-2 dark:border-stone-800 dark:bg-[#23211D]">
+                {live.nationalPhoneNumber && (
+                  <a
+                    href={`tel:${live.nationalPhoneNumber.replace(/\s+/g, '')}`}
+                    className="inline-flex items-center gap-1.5 font-semibold text-stone-700 hover:text-[#E86A33] dark:text-stone-200"
+                  >
+                    <Phone className="h-3.5 w-3.5 text-[#2C6E58]" />
+                    <span>{live.nationalPhoneNumber}</span>
+                  </a>
+                )}
+                {live.websiteUri && (
+                  <a
+                    href={live.websiteUri}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 font-semibold text-[#2C6E58] hover:underline dark:text-emerald-300"
+                  >
+                    <Globe className="h-3.5 w-3.5" />
+                    <span>官方網站</span>
+                    <ExternalLink className="h-3 w-3" />
+                  </a>
+                )}
+              </div>
+            )}
 
             <div className="rounded-2xl border border-[#E7DEC9] bg-white p-3.5 sm:col-span-2 dark:border-stone-800 dark:bg-[#23211D]">
               <div className="flex items-center justify-between gap-2">
@@ -274,8 +433,83 @@ export function SpotDetailModal({
                   )}
                 </button>
               </div>
-              <p className="mt-1 text-sm text-stone-800 dark:text-stone-100">{spot.address}</p>
+              <p className="mt-1 text-sm text-stone-800 dark:text-stone-100">
+                {live?.formattedAddress || spot.address}
+              </p>
             </div>
+          </div>
+
+          {/* Live Google Reviews Section */}
+          <div>
+            <div className="flex items-center justify-between gap-2">
+              <h3 className="flex items-center gap-1.5 text-xs font-bold tracking-wider text-amber-700 dark:text-amber-400">
+                <MessageSquareQuote className="h-3.5 w-3.5" />
+                <span>Google 地圖最新遊客評論</span>
+              </h3>
+              {!live && (
+                <button
+                  type="button"
+                  disabled={isRefreshingGoogle}
+                  onClick={() => onRefreshGoogle(spot, false)}
+                  className="text-xs font-semibold text-[#2C6E58] hover:underline dark:text-emerald-300"
+                >
+                  點擊載入即時評論
+                </button>
+              )}
+            </div>
+
+            {isRefreshingGoogle && !live ? (
+              <div className="mt-2 rounded-2xl border border-[#E7DEC9] bg-white p-4 text-center text-xs text-stone-500 dark:border-stone-800 dark:bg-[#23211D] dark:text-stone-400">
+                正在載入 Google 地圖最新星等與爸媽／遊客評論...
+              </div>
+            ) : live?.reviews && live.reviews.length > 0 ? (
+              <div className="mt-2 space-y-2.5">
+                {live.reviews.map((rev, idx) => (
+                  <div
+                    key={idx}
+                    className="rounded-2xl border border-[#E7DEC9] bg-white p-3.5 dark:border-stone-800 dark:bg-[#23211D]"
+                  >
+                    <div className="flex items-center justify-between gap-2 text-xs">
+                      <div className="flex items-center gap-2">
+                        {rev.authorUri ? (
+                          <a
+                            href={rev.authorUri}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="font-bold text-stone-800 hover:underline dark:text-stone-100"
+                          >
+                            {rev.authorName}
+                          </a>
+                        ) : (
+                          <span className="font-bold text-stone-800 dark:text-stone-100">
+                            {rev.authorName}
+                          </span>
+                        )}
+                        <span className="text-[11px] text-stone-400">
+                          {rev.relativePublishTimeDescription}
+                        </span>
+                      </div>
+                      <span className="inline-flex items-center gap-0.5 font-bold text-amber-600 dark:text-amber-400">
+                        <Star className="h-3 w-3 fill-amber-500 text-amber-500" />
+                        {rev.rating.toFixed(1)}
+                      </span>
+                    </div>
+                    <p className="mt-1.5 text-xs leading-relaxed text-stone-600 dark:text-stone-300">
+                      {rev.text || '（此用戶僅留下星等評分）'}
+                    </p>
+                  </div>
+                ))}
+                <p className="text-[11px] text-stone-400">
+                  評分與評論資料即時來源自 Google 地圖（Google Places）。
+                </p>
+              </div>
+            ) : (
+              <p className="mt-1.5 rounded-2xl border border-dashed border-[#DFD5C0] bg-white/60 p-3.5 text-xs text-stone-500 dark:border-stone-800 dark:bg-stone-900/50 dark:text-stone-400">
+                {live
+                  ? 'Google 地圖目前未回傳精選評論摘要，可直接點上方「Google 地圖導航」查看完整留言。'
+                  : '為節省 API 額度，評論預設不自動載入；點擊上方「一鍵更新 Google 評分與評論」即可即時讀取最新 5 則評論！'}
+              </p>
+            )}
           </div>
 
           {/* Age & Facilities Tags */}

@@ -6,6 +6,7 @@
  */
 
 import { buildMoodContext } from './functions/moodContext.js';
+import { handlePlacesEnrich } from './functions/placesEnrich.js';
 
 const SECURITY_HEADERS = {
   'X-Content-Type-Options': 'nosniff',
@@ -14,11 +15,11 @@ const SECURITY_HEADERS = {
 };
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const { pathname, searchParams } = url;
 
-    // Free live mood context endpoint for Kids Roulette wheel
+    // Free live mood context endpoint for 來趣轉盤
     if (pathname === '/api/mood-context' && request.method === 'GET') {
       const city = searchParams.get('city') || '臺北市';
       const payload = await buildMoodContext(city);
@@ -30,6 +31,11 @@ export default {
           ...SECURITY_HEADERS,
         },
       });
+    }
+
+    // On-demand single-spot Google Places rating & reviews refresh (user-triggered only)
+    if (pathname === '/api/places/enrich' && request.method === 'POST') {
+      return handlePlacesEnrich(request, env, ctx);
     }
 
     if (pathname.startsWith('/api/')) {

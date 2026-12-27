@@ -32,6 +32,33 @@ export interface Spot {
   endorsements: Endorsement[];
   tags: string[];
   recommendationScore: number;
+  liveGoogle?: LiveGooglePlace;
+}
+
+export interface LiveGoogleReview {
+  authorName: string;
+  authorUri?: string;
+  rating: number;
+  relativePublishTimeDescription: string;
+  text: string;
+  publishTime?: string;
+}
+
+export interface LiveGooglePlace {
+  placeId: string;
+  displayName: string;
+  formattedAddress: string;
+  rating: number | null;
+  userRatingCount: number | null;
+  googleMapsUri?: string;
+  websiteUri?: string;
+  nationalPhoneNumber?: string;
+  businessStatus?: string;
+  openNow?: boolean;
+  weekdayDescriptions?: string[];
+  editorialSummary?: string;
+  reviews: LiveGoogleReview[];
+  fetchedAt: string;
 }
 
 export interface CatalogPayload {

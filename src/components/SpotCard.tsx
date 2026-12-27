@@ -1,9 +1,11 @@
 import {
   Bookmark,
   ExternalLink,
+  Loader2,
   MapPin,
   Navigation,
   Newspaper,
+  RefreshCw,
   Star,
 } from 'lucide-react';
 import { useState } from 'react';
@@ -16,6 +18,8 @@ import { CategoryPlaceholder } from './CategoryPlaceholder';
 interface SpotCardProps {
   spot: SpotWithDistance;
   isBookmarked: boolean;
+  isRefreshingGoogle: boolean;
+  onRefreshGoogle: (spot: SpotWithDistance) => void;
   onToggleBookmark: (spotId: string) => void;
   onSelect: (spot: SpotWithDistance) => void;
 }
@@ -23,6 +27,8 @@ interface SpotCardProps {
 export function SpotCard({
   spot,
   isBookmarked,
+  isRefreshingGoogle,
+  onRefreshGoogle,
   onToggleBookmark,
   onSelect,
 }: SpotCardProps) {
@@ -33,6 +39,11 @@ export function SpotCard({
   const displayTags = spot.tags
     .filter((tag) => !tag.startsWith('適合'))
     .slice(0, 4);
+
+  const live = spot.liveGoogle;
+  const effectiveRating = live?.rating ?? spot.rating;
+  const effectiveReviewCount = live?.userRatingCount ?? spot.reviewCount;
+  const effectiveMapsUrl = live?.googleMapsUri || buildGoogleMapsUrl(spot);
 
   return (
     <article className="group flex flex-col overflow-hidden rounded-3xl border border-[#E7DEC9] bg-white shadow-sm shadow-stone-900/5 transition duration-200 hover:-translate-y-0.5 hover:shadow-md hover:shadow-stone-900/10 dark:border-stone-800 dark:bg-[#1E1C19]">
@@ -129,28 +140,49 @@ export function SpotCard({
           </h2>
         </button>
 
-        {/* Google Rating Strip */}
-        <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1">
-          {spot.rating !== null ? (
+        {/* Google Rating Strip + One-Click Refresh */}
+        <div className="mt-2 flex flex-wrap items-center justify-between gap-1.5">
+          {effectiveRating !== null ? (
             <div className="inline-flex items-center gap-1.5 rounded-xl bg-amber-50/90 px-2.5 py-1 text-xs font-bold text-amber-900 dark:bg-amber-950/45 dark:text-amber-200">
               <Star className="h-3.5 w-3.5 fill-amber-500 text-amber-500" />
-              <span>{spot.rating.toFixed(1)}</span>
-              {spot.reviewCount !== null && (
+              <span>{effectiveRating.toFixed(1)}</span>
+              {effectiveReviewCount !== null && (
                 <span className="font-medium text-amber-800/80 dark:text-amber-300/80">
-                  ({spot.reviewCount.toLocaleString('zh-TW')} 則評論)
+                  ({effectiveReviewCount.toLocaleString('zh-TW')} 則)
                 </span>
               )}
-              {spot.ratingUpdatedAt && (
-                <span className="ml-0.5 text-[10px] font-normal text-amber-700/75 dark:text-amber-400/75">
-                  · {spot.ratingUpdatedAt}
+              {live ? (
+                <span className="rounded bg-emerald-600/15 px-1 text-[10px] font-bold text-emerald-700 dark:text-emerald-300">
+                  即時
                 </span>
+              ) : (
+                spot.ratingUpdatedAt && (
+                  <span className="ml-0.5 text-[10px] font-normal text-amber-700/75 dark:text-amber-400/75">
+                    · {spot.ratingUpdatedAt}
+                  </span>
+                )
               )}
             </div>
           ) : (
             <span className="inline-flex items-center rounded-xl bg-[#F3EDE2] px-2.5 py-1 text-[11px] font-medium text-stone-600 dark:bg-stone-800 dark:text-stone-400">
-              政府 Open Data 收錄・點擊下方看最新 Google 評價
+              政府資料收錄
             </span>
           )}
+
+          <button
+            type="button"
+            disabled={isRefreshingGoogle}
+            onClick={() => onRefreshGoogle(spot)}
+            title="一鍵更新此景點最新 Google 星等與評論"
+            className="inline-flex items-center gap-1 rounded-lg border border-[#DFD5C0] bg-[#FAF7F2] px-2 py-1 text-[11px] font-semibold text-stone-600 transition hover:border-[#2C6E58] hover:text-[#2C6E58] disabled:opacity-60 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-300"
+          >
+            {isRefreshingGoogle ? (
+              <Loader2 className="h-3 w-3 animate-spin" />
+            ) : (
+              <RefreshCw className="h-3 w-3" />
+            )}
+            <span>{isRefreshingGoogle ? '更新中' : live ? '看評論' : '更新評分'}</span>
+          </button>
         </div>
 
         {/* Description */}
@@ -182,7 +214,7 @@ export function SpotCard({
             查看詳情
           </button>
           <a
-            href={buildGoogleMapsUrl(spot)}
+            href={effectiveMapsUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex flex-[1.45] items-center justify-center gap-1.5 rounded-xl bg-[#E86A33] px-3 py-2 text-xs font-semibold text-white transition hover:bg-[#D45822]"

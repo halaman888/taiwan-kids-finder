@@ -70,6 +70,12 @@ npm run build
 ### 手動觸發政府資料同步
 前往 GitHub 的 **Actions → Monthly Sync Government Open Data → Run workflow**，腳本會自動抓取最新政府資料、去重清洗、若資料有變動則自動 commit 並觸發重新部署。
 
+### （選填）啟用「一鍵更新 Google 評分與評論」
+平時瀏覽網站完全不消耗任何 Google API 額度；若想讓使用者點擊「更新評分」或「一鍵更新 Google 評分與評論」時能即時載入最新星等、營業狀態與 5 則真實遊客評論（含 6 小時 Cloudflare 邊緣快取 + 24 小時瀏覽器快取節流）：
+1. 前往 [Cloudflare Dashboard](https://dash.cloudflare.com/) → **Workers & Pages** → 點進 **`taiwan-kids-finder`**。
+2. 切換到 **Settings → Variables and Secrets → Add**。
+3. Type 選擇 **Secret**，Variable name 填入 `GOOGLE_MAPS_API_KEY`，Value 貼上您原有的 Google Places API Key，按下 **Deploy** 立即生效！
+
 ---
 
 ## 三、如何快速擴充 `data/spots-curated.json`
