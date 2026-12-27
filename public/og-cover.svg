@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#FAF7F2"/>
+  <circle cx="1040" cy="110" r="180" fill="#FDE6D5"/>
+  <circle cx="160" cy="540" r="210" fill="#DFECE6"/>
+  <rect x="84" y="88" width="96" height="96" rx="26" fill="#E86A33"/>
+  <circle cx="152" cy="116" r="10" fill="#FDE68A"/>
+  <path d="M102 158C111 142 123 132 134 132C145 132 153 143 163 158H102Z" fill="#2C6E58"/>
+  <text x="84" y="280" fill="#1F2421" font-family="Noto Sans TC, sans-serif" font-size="72" font-weight="800">童遊台灣 Taiwan Kids Finder</text>
+  <text x="84" y="352" fill="#4A5550" font-family="Noto Sans TC, sans-serif" font-size="34" font-weight="500">精選全台高口碑親子景點・共融公園・室內雨備・動物園・博物館</text>
+  <rect x="84" y="420" width="246" height="58" rx="29" fill="#E86A33"/>
+  <text x="120" y="458" fill="#FFFFFF" font-family="Noto Sans TC, sans-serif" font-size="24" font-weight="700">★ Google 4.0+ 精選</text>
+  <rect x="352" y="420" width="246" height="58" rx="29" fill="#2C6E58"/>
+  <text x="392" y="458" fill="#FFFFFF" font-family="Noto Sans TC, sans-serif" font-size="24" font-weight="700">媒體口碑雙重把關</text>
+  <rect x="620" y="420" width="286" height="58" rx="29" fill="#EFEAE1"/>
+  <text x="654" y="458" fill="#2C3531" font-family="Noto Sans TC, sans-serif" font-size="24" font-weight="700">雨天備案・適齡・免費快篩</text>
+</svg>

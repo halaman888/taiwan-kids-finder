@@ -1,0 +1,1441 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-26",
+  "spots": [
+    {
+      "id": "curated-taipei-zoo",
+      "name": "臺北市立動物園",
+      "city": "臺北市",
+      "district": "文山區",
+      "category": "動物園/農場",
+      "address": "臺北市文山區新光路二段30號",
+      "lat": 24.9986,
+      "lng": 121.581,
+      "openTime": "09:00–17:00（16:00 停止入園）",
+      "ticketInfo": "全票 NT$100、臺北市民 NT$60、6歲以下免費",
+      "description": "亞洲規模數一數二的都市型動物園，擁有大貓熊館、企鵝館、穿山甲館與無尾熊館。園區步道平緩寬敞、設有多處哺乳室與園區接駁列車，是北台灣爸媽放電首選。",
+      "imageUrl": "",
+      "source": "curated",
+      "rating": 4.6,
+      "reviewCount": 68420,
+      "ratingUpdatedAt": "2026-12",
+      "endorsements": [
+        {
+          "media": "親子天下",
+          "title": "台北親子一日遊必訪！木柵動物園全攻略與推車動線",
+          "url": "https://www.parenting.com.tw/search?keyword=%E8%87%BA%E5%8C%97%E5%B8%82%E7%AB%8B%E5%8B%95%E7%89%A9%E5%9C%92"
+        },
+        {
+          "media": "臺北旅遊網",
+          "title": "臺北市立動物園官方特色介紹",
+          "url": "https://www.travel.taipei/zh-tw/attraction/details/26"
+        }
+      ],
+      "tags": [
+        "推車友善",
+        "有哺乳室",
+        "附停車場",
+        "適合0-3歲",
+        "適合4-8歲",
+        "適合9歲以上"
+      ]
+    },
+    {
+      "id": "curated-ntsec",
+      "name": "國立臺灣科學教育館",
+      "city": "臺北市",
+      "district": "士林區",
+      "category": "博物館/科教館",
+      "address": "臺北市士林區士商路189號",
+      "lat": 25.0961,
+      "lng": 121.5165,
+      "openTime": "週二至週五 09:00–17:00；週末及國定假日 09:00–18:00（週一休館）",
+      "ticketInfo": "常設展全票 NT$100、6歲以下免費；兒童益智探索館另購票",
+      "description": "台北最強雨天備案之一！館內涵蓋生命科學、物質科學互動展區、空中腳踏車、敲敲打打工作坊與專為學齡前設計的兒童益智探索館，冷氣充足可玩一整天。",
+      "imageUrl": "",
+      "source": "curated",
+      "rating": 4.5,
+      "reviewCount": 21540,
+      "ratingUpdatedAt": "2026-12",
+      "endorsements": [
+        {
+          "media": "親子天下",
+          "title": "台北雨天備案首選：士林科教館必玩樓層總整理",
+          "url": "https://www.parenting.com.tw/search?keyword=%E5%9C%8B%E7%AB%8B%E8%87%BA%E7%81%A3%E7%A7%91%E5%AD%B8%E6%95%99%E8%82%B2%E9%A4%A8"
+        },
+        {
+          "media": "食尚玩家",
+          "title": "士林親子一日遊！科教館、天文館、兒童新樂園三館串玩",
+          "url": "https://supertaste.tvbs.com.tw/search/%E7%A7%91%E6%95%99%E9%A4%A8"
+        }
+      ],
+      "tags": [
+        "室內冷氣",
+        "雨天備案",
+        "推車友善",
+        "有哺乳室",
+        "附停車場",
+        "適合0-3歲",
+        "適合4-8歲",
+        "適合9歲以上"
+      ]
+    },
+    {
+      "id": "curated-taipei-childrens-amusement",
+      "name": "臺北市立兒童新樂園",
+      "city": "臺北市",
+      "district": "士林區",
+      "category": "遊樂園",
+      "address": "臺北市士林區承德路五段55號",
+      "lat": 25.0972,
+      "lng": 121.5149,
+      "openTime": "週二至週五 09:00–17:00；週六 09:00–20:00；週日 09:00–18:00（週一休園）",
+      "ticketInfo": "入園門票 NT$30（6歲以下免費），各項遊樂設施單次 NT$20–30 或購買一日樂Fun券",
+      "description": "超高 CP 值的公立親子遊樂園！擁有摩天輪、旋轉木馬、小飛龍等 13 項大型遊樂設施，以及免費室內球池遊戲區與戶外沙坑，小小孩也能盡情體驗。",
+      "imageUrl": "",
+      "source": "curated",
+      "rating": 4.4,
+      "reviewCount": 31800,
+      "ratingUpdatedAt": "2026-12",
+      "endorsements": [
+        {
+          "media": "親子天下",
+          "title": "兒童新樂園省錢攻略：一日樂Fun券怎麼買最划算",
+          "url": "https://www.parenting.com.tw/search?keyword=%E5%85%92%E7%AB%A5%E6%96%B0%E6%A8%82%E5%9C%92"
+        }
+      ],
+      "tags": [
+        "推車友善",
+        "有哺乳室",
+        "附停車場",
+        "適合0-3歲",
+        "適合4-8歲",
+        "適合9歲以上"
+      ]
+    },
+    {
+      "id": "curated-daan-forest-park",
+      "name": "大安森林公園 共融式兒童遊戲場",
+      "city": "臺北市",
+      "district": "大安區",
+      "category": "共融公園",
+      "address": "臺北市大安區新生南路二段1號",
+      "lat": 25.0297,
+      "lng": 121.5355,
+      "openTime": "24 小時開放",
+      "ticketInfo": "免費入園",
+      "description": "台北都市之肺內的旗艦共融遊戲場，設有恐龍意象大型沙坑、無障礙滾輪滑梯、多款共融鞦韆與生態池，捷運出站即達，樹蔭茂密且野餐草地遼闊。",
+      "imageUrl": "",
+      "source": "curated",
+      "rating": 4.6,
+      "reviewCount": 42150,
+      "ratingUpdatedAt": "2026-12",
+      "endorsements": [
+        {
+          "media": "微笑台灣",
+          "title": "城市裡的森林探險：大安森林公園生態與親子共融地圖",
+          "url": "https://smiletaiwan.cw.com.tw/search?q=%E5%A4%A7%E5%AE%89%E6%A3%AE%E6%9E%97%E5%85%AC%E5%9C%92"
+        },
+        {
+          "media": "媽媽經",
+          "title": "免費放電首選！台北必去共融式遊戲場精選",
+          "url": "https://mamaclub.com/?s=%E5%A4%A7%E5%AE%89%E6%A3%AE%E6%9E%97%E5%85%AC%E5%9C%92"
+        }
+      ],
+      "tags": [
+        "免費入園",
+        "推車友善",
+        "附停車場",
+        "適合0-3歲",
+        "適合4-8歲",
+        "適合9歲以上"
+      ]
+    },
+    {
+      "id": "curated-taipei-astronomical-museum",
+      "name": "臺北市立天文科學教育館",
+      "city": "臺北市",
+      "district": "士林區",
+      "category": "博物館/科教館",
+      "address": "臺北市士林區基河路363號",
+      "lat": 25.0958,
+      "lng": 121.5186,
+      "openTime": "週二至週五、週日 09:00–17:00；週六 09:00–20:00（週一休館）",
+      "ticketInfo": "展示場全票 NT$40、6歲以下免費；宇宙探險車 NT$70",
+      "description": "超人氣「宇宙探險」軌道車讓孩子化身太空人穿越太陽系與黑洞！館內設有立體劇場、星象儀與滿滿互動星際展品，是雨天與酷暑室內放電神點。",
+      "imageUrl": "",
+      "source": "curated",
+      "rating": 4.6,
+      "reviewCount": 14680,
+      "ratingUpdatedAt": "2026-12",
+      "endorsements": [
+        {
+          "media": "親子天下",
+          "title": "台北天文館宇宙探險全體驗！室內吹冷氣玩太空",
+          "url": "https://www.parenting.com.tw/search?keyword=%E8%87%BA%E5%8C%97%E5%B8%82%E7%AB%8B%E5%A4%A9%E6%96%87%E7%A7%91%E5%AD%B8%E6%95%99%E8%82%B2%E9%A4%A8"
+        }
+      ],
+      "tags": [
+        "室內冷氣",
+        "雨天備案",
+        "推車友善",
+        "有哺乳室",
+        "附停車場",
+        "適合4-8歲",
+        "適合9歲以上"
+      ]
+    },
+    {
+      "id": "curated-dajia-riverside-park",
+      "name": "大佳河濱公園 海洋遊戲場",
+      "city": "臺北市",
+      "district": "中山區",
+      "category": "共融公園",
+      "address": "臺北市中山區濱江街5號（九號水門內）",
+      "lat": 25.0725,
+      "lng": 121.5378,
+      "openTime": "24 小時開放（戲水區依夏季公告時段開放）",
+      "ticketInfo": "免費入園",
+      "description": "擁有超大面積遮陽共融沙坑（內藏恐龍化石挖掘區）、雙道滑索、章魚攀爬架與夏季免費噴水戲水區，還能租借親子自行車沿河騎乘。",
+      "imageUrl": "",
+      "source": "curated",
+      "rating": 4.5,
+      "reviewCount": 12940,
+      "ratingUpdatedAt": "2026-12",
+      "endorsements": [
+        {
+          "media": "食尚玩家",
+          "title": "台北免費玩水＋恐龍沙坑！大佳河濱公園海洋遊戲場",
+          "url": "https://supertaste.tvbs.com.tw/search/%E5%A4%A7%E4%BD%B3%E6%B2%B3%E6%BF%B1%E5%85%AC%E5%9C%92"
+        }
+      ],
+      "tags": [
+        "免費入園",
+        "推車友善",
+        "附停車場",
+        "適合0-3歲",
+        "適合4-8歲",
+        "適合9歲以上"
+      ]
+    },
+    {
+      "id": "curated-austin-land-banqiao",
+      "name": "奧斯丁夢想樂園 板橋麗寶店",
+      "city": "新北市",
+      "district": "板橋區",
+      "category": "室內球池/親子館",
+      "address": "新北市板橋區縣民大道二段3號5樓（板橋麗寶百貨）",
+      "lat": 25.0128,
+      "lng": 121.4622,
+      "openTime": "11:00–20:30",
+      "ticketInfo": "兒童票約 NT$500–650（3小時，含家長陪同優惠方案，以現場公告為準）",
+      "description": "純白質感系人氣室內球池樂園！包含百萬顆夢幻球池、滑梯投影互動牆、星際軌道小火車、米粒沙坑與角色扮演超市，緊鄰板橋車站與三鐵共構，下雨天超方便。",
+      "imageUrl": "",
+      "source": "curated",
+      "rating": 4.5,
+      "reviewCount": 2480,
+      "ratingUpdatedAt": "2026-12",
+      "endorsements": [
+        {
+          "media": "媽媽經",
+          "title": "雙北質感室內球池推薦：奧斯丁夢想樂園實玩心得",
+          "url": "https://mamaclub.com/?s=%E5%A5%A7%E6%96%AF%E4%B8%81%E5%A4%A2%E6%83%B3%E6%A8%82%E5%9C%92"
+        },
+        {
+          "media": "輕旅行",
+          "title": "新北雨天親子景點推薦！高顏值室內遊戲場懶人包",
+          "url": "https://travel.yam.com/search?q=%E5%A5%A7%E6%96%AF%E4%B8%81%E5%A4%A2%E6%83%B3%E6%A8%82%E5%9C%92"
+        }
+      ],
+      "tags": [
+        "室內冷氣",
+        "雨天備案",
+        "推車友善",
+        "有哺乳室",
+        "附停車場",
+        "適合0-3歲",
+        "適合4-8歲"
+      ]
+    },
+    {
+      "id": "curated-new-taipei-bear-monkey-park",
+      "name": "熊猴森樂園（新北大都會公園）",
+      "city": "新北市",
+      "district": "三重區",
+      "category": "共融公園",
+      "address": "新北市三重區水漾路一段（捷運三重站旁）",
+      "lat": 25.0566,
+      "lng": 121.4819,
+      "openTime": "06:00–22:00",
+      "ticketInfo": "免費入園",
+      "description": "全台最大全齡堤坡共融式滑梯樂園！沿堤防打造 31 座台灣原生動物造型特色溜滑梯與超過 100 組遊具，夏季更加碼開放海世界水樂園，捷運出站即玩。",
+      "imageUrl": "",
+      "source": "curated",
+      "rating": 4.6,
+      "reviewCount": 18350,
+      "ratingUpdatedAt": "2026-12",
+      "endorsements": [
+        {
+          "media": "親子天下",
+          "title": "新北最強免費放電聖地！熊猴森樂園 31 座溜滑梯攻略",
+          "url": "https://www.parenting.com.tw/search?keyword=%E7%86%8A%E7%8C%B4%E6%A3%AE%E6%A8%82%E5%9C%92"
+        },
+        {
+          "media": "食尚玩家",
+          "title": "31座溜滑梯玩到腿軟！新北大都會公園熊猴森樂園",
+          "url": "https://supertaste.tvbs.com.tw/search/%E7%86%8A%E7%8C%B4%E6%A3%AE%E6%A8%82%E5%9C%92"
+        }
+      ],
+      "tags": [
+        "免費入園",
+        "推車友善",
+        "附停車場",
+        "適合0-3歲",
+        "適合4-8歲",
+        "適合9歲以上"
+      ]
+    },
+    {
+      "id": "curated-shihsanhang-museum",
+      "name": "新北市立十三行博物館",
+      "city": "新北市",
+      "district": "八里區",
+      "category": "博物館/科教館",
+      "address": "新北市八里區博物館路200號",
+      "lat": 25.1571,
+      "lng": 121.4046,
+      "openTime": "週一至週五 09:30–17:00；週末 09:30–18:00（每月第一個週一休館）",
+      "ticketInfo": "全票 NT$80，新北市民、未滿12歲兒童免費",
+      "description": "北台灣唯一的考古主題博物館，擁有兒童考古體驗室與互動多媒體展區，讓孩子親手挖掘陶片與認識史前文化，館外還有大片陽光草坪可放風箏。",
+      "imageUrl": "",
+      "source": "curated",
+      "rating": 4.4,
+      "reviewCount": 11620,
+      "ratingUpdatedAt": "2026-12",
+      "endorsements": [
+        {
+          "media": "微笑台灣",
+          "title": "八里親子小旅行：十三行博物館考古趣",
+          "url": "https://smiletaiwan.cw.com.tw/search?q=%E5%8D%81%E4%B8%89%E8%A1%8C%E5%8D%9A%E7%89%A9%E9%A4%A8"
+        }
+      ],
+      "tags": [
+        "室內冷氣",
+        "雨天備案",
+        "推車友善",
+        "有哺乳室",
+        "附停車場",
+        "適合4-8歲",
+        "適合9歲以上"
+      ]
+    },
+    {
+      "id": "curated-dream-island-xizhi",
+      "name": "追風奇幻島 汐止遠雄夢想王國",
+      "city": "新北市",
+      "district": "汐止區",
+      "category": "室內球池/親子館",
+      "address": "新北市汐止區新台五路一段99號3樓（iFG遠雄廣場）",
+      "lat": 25.0617,
+      "lng": 121.6484,
+      "openTime": "11:00–21:00",
+      "ticketInfo": "兒童全日票約 NT$499（依平假日及套票活動調整）",
+      "description": "雙北超大型室內體能球池王國！具備多層攀爬迷宮、巨型蹦床、魔鬼溜滑梯、決明子沙池與巧虎風格扮家家酒區，商場停車位充足且吃飯購物一站搞定。",
+      "imageUrl": "",
+      "source": "curated",
+      "rating": 4.3,
+      "reviewCount": 1950,
+      "ratingUpdatedAt": "2026-12",
+      "endorsements": [
+        {
+          "media": "媽媽經",
+          "title": "下雨天就去這！雙北室內體能球池樂園評比",
+          "url": "https://mamaclub.com/?s=%E8%BF%BD%E9%A2%A8%E5%A5%87%E5%B9%BB%E5%B3%B6"
+        }
+      ],
+      "tags": [
+        "室內冷氣",
+        "雨天備案",
+        "推車友善",
+        "有哺乳室",
+        "附停車場",
+        "適合0-3歲",
+        "適合4-8歲"
+      ]
+    },
+    {
+      "id": "curated-keelung-nmmst",
+      "name": "國立海洋科技博物館（基隆海科館）",
+      "city": "基隆市",
+      "district": "中正區",
+      "category": "博物館/科教館",
+      "address": "基隆市中正區北寧路367號",
+      "lat": 25.1404,
+      "lng": 121.7985,
+      "openTime": "週二至週五 09:00–17:00；週末及國定假日 09:00–18:00（週一休館）",
+      "ticketInfo": "主題館全票 NT$200、6歲以下免費；潮境智能海洋館另購票",
+      "description": "雨都基隆最棒的室內海洋探索基地！專為小朋友打造的「兒童廳」有海浪溜滑梯與海洋生物互動牆，還能順遊一旁的潮境智能海洋館看巨大缸體與空拍海景。",
+      "imageUrl": "",
+      "source": "curated",
+      "rating": 4.5,
+      "reviewCount": 16890,
+      "ratingUpdatedAt": "2026-12",
+      "endorsements": [
+        {
+          "media": "親子天下",
+          "title": "基隆雨天備案王！海科館兒童廳＋潮境智能海洋館一日遊",
+          "url": "https://www.parenting.com.tw/search?keyword=%E6%B5%B7%E7%A7%91%E9%A4%A8"
+        }
+      ],
+      "tags": [
+        "室內冷氣",
+        "雨天備案",
+        "推車友善",
+        "有哺乳室",
+        "附停車場",
+        "適合0-3歲",
+        "適合4-8歲",
+        "適合9歲以上"
+      ]
+    },
+    {
+      "id": "curated-xpark-taoyuan",
+      "name": "Xpark 都會型水生公園",
+      "city": "桃園市",
+      "district": "中壢區",
+      "category": "動物園/農場",
+      "address": "桃園市中壢區春德路105號",
+      "lat": 25.0165,
+      "lng": 121.2139,
+      "openTime": "10:00–18:00（週六延長至 20:00）",
+      "ticketInfo": "成人 NT$600、孩童（4-11歲）NT$270、未滿4歲免費",
+      "description": "日本橫濱八景島團隊打造的都會室內水族館，必看福爾摩沙大水槽、夢幻光影癒見水母區與邊喝咖啡邊看企鵝悠游的 Xcafe，高鐵桃園站步行即可抵達。",
+      "imageUrl": "",
+      "source": "curated",
+      "rating": 4.2,
+      "reviewCount": 36400,
+      "ratingUpdatedAt": "2026-12",
+      "endorsements": [
+        {
+          "media": "食尚玩家",
+          "title": "桃園青埔親子必去！Xpark 水族館動線與必拍亮點",
+          "url": "https://supertaste.tvbs.com.tw/search/Xpark"
+        },
+        {
+          "media": "KKday 部落格",
+          "title": "Xpark 門票優惠與親子參觀攻略",
+          "url": "https://www.kkday.com/zh-tw/blog/?s=Xpark"
+        }
+      ],
+      "tags": [
+        "室內冷氣",
+        "雨天備案",
+        "推車友善",
+        "有哺乳室",
+        "附停車場",
+        "適合0-3歲",
+        "適合4-8歲",
+        "適合9歲以上"
+      ]
+    },
+    {
+      "id": "curated-pushin-ranch",
+      "name": "埔心牧場",
+      "city": "桃園市",
+      "district": "楊梅區",
+      "category": "動物園/農場",
+      "address": "桃園市楊梅區幼獅路一段439號",
+      "lat": 24.9228,
+      "lng": 121.1823,
+      "openTime": "09:00–17:00",
+      "ticketInfo": "全票 NT$300、幼童（3-6歲）NT$200、未滿3歲免費",
+      "description": "北台灣經典親子休閒牧場，可以近距離餵食水豚君、梅花鹿、羊駝與小羊，體驗手工擠牛奶、賽金豬趣味表演與搭環場遊園車，草地寬廣適合全家野餐。",
+      "imageUrl": "",
+      "source": "curated",
+      "rating": 4.2,
+      "reviewCount": 18200,
+      "ratingUpdatedAt": "2026-12",
+      "endorsements": [
+        {
+          "media": "輕旅行",
+          "title": "桃園親子農場推薦：埔心牧場水豚梅花鹿近距離互動",
+          "url": "https://travel.yam.com/search?q=%E5%9F%94%E5%BF%83%E7%89%A7%E5%A0%B4"
+        }
+      ],
+      "tags": [
+        "推車友善",
+        "有哺乳室",
+        "附停車場",
+        "適合0-3歲",
+        "適合4-8歲",
+        "適合9歲以上"
+      ]
+    },
+    {
+      "id": "curated-taoyuan-dayou-park",
+      "name": "桃園大有梯田生態公園",
+      "city": "桃園市",
+      "district": "桃園區",
+      "category": "共融公園",
+      "address": "桃園市桃園區民有十街200號",
+      "lat": 25.0169,
+      "lng": 121.3212,
+      "openTime": "24 小時開放（照明開放至 21:00）",
+      "ticketInfo": "免費入園",
+      "description": "全台首座以梯田為主題的生態共融公園！設有極受歡迎的「森林挑戰區」高空滑索、磨石子滑梯、松鼠嬉戲溜索與夏季戲水池，傍晚點燈後依然好玩好拍。",
+      "imageUrl": "",
+      "source": "curated",
+      "rating": 4.5,
+      "reviewCount": 8920,
+      "ratingUpdatedAt": "2026-12",
+      "endorsements": [
+        {
+          "media": "親子天下",
+          "title": "桃園最強免費共融公園！大有梯田生態公園滑索玩翻天",
+          "url": "https://www.parenting.com.tw/search?keyword=%E5%A4%A7%E6%9C%89%E6%A2%AF%E7%94%B0%E7%94%9F%E6%85%8B%E5%85%AC%E5%9C%92"
+        }
+      ],
+      "tags": [
+        "免費入園",
+        "推車友善",
+        "附停車場",
+        "適合4-8歲",
+        "適合9歲以上"
+      ]
+    },
+    {
+      "id": "curated-hsinchu-zoo",
+      "name": "新竹市立動物園",
+      "city": "新竹市",
+      "district": "東區",
+      "category": "動物園/農場",
+      "address": "新竹市東區食品路66號",
+      "lat": 24.8004,
+      "lng": 120.9792,
+      "openTime": "09:00–17:00（週一休園）",
+      "ticketInfo": "全票 NT$50、6歲以下及新竹市12歲以下免費",
+      "description": "全台最古老且經建築美學翻新的「沒有籠子的動物園」，園區尺度剛剛好不費腿力，可近距離觀察河馬樂樂、孟加拉虎與馬來熊，旁邊就是昆蟲館與星巴克。",
+      "imageUrl": "",
+      "source": "curated",
+      "rating": 4.4,
+      "reviewCount": 25600,
+      "ratingUpdatedAt": "2026-12",
+      "endorsements": [
+        {
+          "media": "微笑台灣",
+          "title": "走進沒有籠子的動物園：新竹市立動物園與周邊散步地圖",
+          "url": "https://smiletaiwan.cw.com.tw/search?q=%E6%96%B0%E7%AB%B9%E5%B8%82%E7%AB%8B%E5%8B%95%E7%89%A9%E5%9C%92"
+        }
+      ],
+      "tags": [
+        "推車友善",
+        "有哺乳室",
+        "附停車場",
+        "適合0-3歲",
+        "適合4-8歲",
+        "適合9歲以上"
+      ]
+    },
+    {
+      "id": "curated-leofoo-village",
+      "name": "六福村主題遊樂園",
+      "city": "新竹縣",
+      "district": "關西鎮",
+      "category": "遊樂園",
+      "address": "新竹縣關西鎮仁安里拱子溝60號",
+      "lat": 24.8205,
+      "lng": 121.1819,
+      "openTime": "09:30–17:00（寒暑假依官網延長）",
+      "ticketInfo": "成人票 NT$1,199、學童票 NT$899、3歲以下免費（線上購票常有優惠）",
+      "description": "結合大型主題遊樂園與「非洲部落野生動物園」的夢幻雙重體驗！小朋友可搭乘蒸汽火車與猛獸巴士近看長頸鹿、白犀牛與獅子，大孩子也能挑戰刺激遊具。",
+      "imageUrl": "",
+      "source": "curated",
+      "rating": 4.4,
+      "reviewCount": 48900,
+      "ratingUpdatedAt": "2026-12",
+      "endorsements": [
+        {
+          "media": "KKday 部落格",
+          "title": "六福村親子玩法指南：非洲部落蒸汽火車＋幼童友善設施清單",
+          "url": "https://www.kkday.com/zh-tw/blog/?s=%E5%85%AD%E7%A6%8F%E6%9D%91"
+        }
+      ],
+      "tags": [
+        "推車友善",
+        "有哺乳室",
+        "附停車場",
+        "適合4-8歲",
+        "適合9歲以上"
+      ]
+    },
+    {
+      "id": "curated-little-dingdong",
+      "name": "小叮噹科學主題樂園",
+      "city": "新竹縣",
+      "district": "新豐鄉",
+      "category": "遊樂園",
+      "address": "新竹縣新豐鄉康和路199號",
+      "lat": 24.8685,
+      "lng": 120.9806,
+      "openTime": "09:30–17:00",
+      "ticketInfo": "全票 NT$720（線上通路常駐親子優惠票約 NT$350–400）、未滿3歲免費",
+      "description": "全台唯一結合戶外光學力學科學遊具與「室內零下滑雪場」的主題樂園！夏天玩水、四季都能在室內免費體驗雪毯滑道，寓教於樂讓國小學童玩到不想回家。",
+      "imageUrl": "",
+      "source": "curated",
+      "rating": 4.2,
+      "reviewCount": 14100,
+      "ratingUpdatedAt": "2026-12",
+      "endorsements": [
+        {
+          "media": "食尚玩家",
+          "title": "四季都能玩雪！新竹小叮噹科學主題樂園親子攻略",
+          "url": "https://supertaste.tvbs.com.tw/search/%E5%B0%8F%E5%8F%AE%E5%99%B9%E7%A7%91%E5%AD%B8%E4%B8%BB%E9%A1%8C%E6%A8%82%E5%9C%92"
+        }
+      ],
+      "tags": [
+        "附停車場",
+        "有哺乳室",
+        "適合4-8歲",
+        "適合9歲以上"
+      ]
+    },
+    {
+      "id": "curated-shangshun-world",
+      "name": "尚順育樂世界",
+      "city": "苗栗縣",
+      "district": "頭份市",
+      "category": "遊樂園",
+      "address": "苗栗縣頭份市育樂街6-6號",
+      "lat": 24.6897,
+      "lng": 120.9038,
+      "openTime": "10:00–18:00",
+      "ticketInfo": "遊園券約 NT$450–699（依方案含攀岩走壁動能特區）",
+      "description": "全台最大全室內 5D 體感主題樂園！6 層樓通通吹冷氣、完全不怕風吹日曬雨淋，擁有旋轉木馬、魔法學院、梅萃雅魔法奇境與高空攀岩體能探索區。",
+      "imageUrl": "",
+      "source": "curated",
+      "rating": 4.3,
+      "reviewCount": 15280,
+      "ratingUpdatedAt": "2026-12",
+      "endorsements": [
+        {
+          "media": "親子天下",
+          "title": "苗栗最強雨天備案！全室內尚順育樂世界 6 層樓這樣玩",
+          "url": "https://www.parenting.com.tw/search?keyword=%E5%B0%9A%E9%A0%86%E8%82%B2%E6%A8%82%E4%B8%96%E7%95%8C"
+        }
+      ],
+      "tags": [
+        "室內冷氣",
+        "雨天備案",
+        "推車友善",
+        "有哺乳室",
+        "附停車場",
+        "適合4-8歲",
+        "適合9歲以上"
+      ]
+    },
+    {
+      "id": "curated-nmns-taichung",
+      "name": "國立自然科學博物館（台中科博館）",
+      "city": "臺中市",
+      "district": "北區",
+      "category": "博物館/科教館",
+      "address": "臺中市北區館前路1號",
+      "lat": 24.1571,
+      "lng": 120.6659,
+      "openTime": "09:00–17:00（週一休館）",
+      "ticketInfo": "展示場全票 NT$100、6歲以下免費；植物園溫室 NT$20",
+      "description": "中部家長心中第一名的親子博物館！震撼的會動暴龍恐龍廳、人體奧秘、科學中心幼兒科學園與玻璃溫室熱帶雨林植物園，票價佛心又超有教育深度。",
+      "imageUrl": "",
+      "source": "curated",
+      "rating": 4.7,
+      "reviewCount": 46200,
+      "ratingUpdatedAt": "2026-12",
+      "endorsements": [
+        {
+          "media": "親子天下",
+          "title": "台中親子必訪神級博物館！科博館恐龍廳＋植物園一日路線",
+          "url": "https://www.parenting.com.tw/search?keyword=%E5%9C%8B%E7%AB%8B%E8%87%AA%E7%84%B6%E7%A7%91%E5%AD%B8%E5%8D%9A%E7%89%A9%E9%A4%A8"
+        },
+        {
+          "media": "微笑台灣",
+          "title": "陪三代台中人長大的知識樂園：國立自然科學博物館",
+          "url": "https://smiletaiwan.cw.com.tw/search?q=%E7%A7%91%E5%8D%9A%E9%A4%A8"
+        }
+      ],
+      "tags": [
+        "室內冷氣",
+        "雨天備案",
+        "推車友善",
+        "有哺乳室",
+        "附停車場",
+        "適合0-3歲",
+        "適合4-8歲",
+        "適合9歲以上"
+      ]
+    },
+    {
+      "id": "curated-taichung-central-park",
+      "name": "臺中中央公園 飛行美樂地遊戲場",
+      "city": "臺中市",
+      "district": "西屯區",
+      "category": "共融公園",
+      "address": "臺中市西屯區中科路2966號",
+      "lat": 24.1859,
+      "lng": 120.6531,
+      "openTime": "24 小時開放",
+      "ticketInfo": "免費入園",
+      "description": "座落於前水湳機場舊址的超大都會綠肺！全新「飛行美樂地」共融遊戲場擁有全國最長 32 公尺雙軌滑索、主題飛機造型滑梯與遮陽沙坑，還有 12 感官體驗區。",
+      "imageUrl": "",
+      "source": "curated",
+      "rating": 4.5,
+      "reviewCount": 14800,
+      "ratingUpdatedAt": "2026-12",
+      "endorsements": [
+        {
+          "media": "食尚玩家",
+          "title": "台中免費放電新霸主！中央公園飛行美樂地 32 米滑索",
+          "url": "https://supertaste.tvbs.com.tw/search/%E5%8F%B0%E4%B8%AD%E4%B8%AD%E5%A4%AE%E5%85%AC%E5%9C%92"
+        }
+      ],
+      "tags": [
+        "免費入園",
+        "推車友善",
+        "附停車場",
+        "適合0-3歲",
+        "適合4-8歲",
+        "適合9歲以上"
+      ]
+    },
+    {
+      "id": "curated-lihpaoland",
+      "name": "麗寶樂園渡假區（探索世界）",
+      "city": "臺中市",
+      "district": "后里區",
+      "category": "遊樂園",
+      "address": "臺中市后里區福容路8號",
+      "lat": 24.3247,
+      "lng": 120.6991,
+      "openTime": "09:30–17:00",
+      "ticketInfo": "全票 NT$899、幼童票（3-6歲）NT$499、未滿3歲免費",
+      "description": "中部旗艦級親子渡假園區！探索世界規劃完整的「POPA 歡樂王國」專區適合幼童與小學生，旁有全台最大天空之夢摩天輪、Outlet Mall 與馬拉灣水上樂園。",
+      "imageUrl": "",
+      "source": "curated",
+      "rating": 4.3,
+      "reviewCount": 39800,
+      "ratingUpdatedAt": "2026-12",
+      "endorsements": [
+        {
+          "media": "KKday 部落格",
+          "title": "麗寶樂園親子二日遊攻略：探索世界幼童設施＋Outlet 美食",
+          "url": "https://www.kkday.com/zh-tw/blog/?s=%E9%BA%97%E5%AF%B6%E6%A8%82%E5%9C%92"
+        }
+      ],
+      "tags": [
+        "推車友善",
+        "有哺乳室",
+        "附停車場",
+        "適合0-3歲",
+        "適合4-8歲",
+        "適合9歲以上"
+      ]
+    },
+    {
+      "id": "curated-taichung-snowtown-ballpit",
+      "name": "異想新樂園（台中大里藝術廣場）",
+      "city": "臺中市",
+      "district": "大里區",
+      "category": "室內球池/親子館",
+      "address": "臺中市大里區科技路1號B2（台中軟體園區）",
+      "lat": 24.0846,
+      "lng": 120.6952,
+      "openTime": "平日 10:00–20:00；週末 10:00–21:00",
+      "ticketInfo": "單區票約 NT$299 起、任玩套票約 NT$599–799（依平假日調整）",
+      "description": "佔地 3,000 坪的全台最大室內親子主題樂園！集結超巨型球池繩網、卡丁車賽道、家家酒小鎮、冰雪奇園與光影藝術展，全區無障礙且冷氣超強。",
+      "imageUrl": "",
+      "source": "curated",
+      "rating": 4.4,
+      "reviewCount": 6740,
+      "ratingUpdatedAt": "2026-12",
+      "endorsements": [
+        {
+          "media": "媽媽經",
+          "title": "台中雨天放電首選！3000 坪異想新樂園球池＋冰雪奇園一次玩",
+          "url": "https://mamaclub.com/?s=%E7%95%B0%E6%83%B3%E6%96%B0%E6%A8%82%E5%9C%92"
+        },
+        {
+          "media": "食尚玩家",
+          "title": "玩一整天不曬太陽！台中大里異想新樂園完整開箱",
+          "url": "https://supertaste.tvbs.com.tw/search/%E7%95%B0%E6%83%B3%E6%96%B0%E6%A8%82%E5%9C%92"
+        }
+      ],
+      "tags": [
+        "室內冷氣",
+        "雨天備案",
+        "推車友善",
+        "有哺乳室",
+        "附停車場",
+        "適合0-3歲",
+        "適合4-8歲",
+        "適合9歲以上"
+      ]
+    },
+    {
+      "id": "curated-changhua-yuanlin-rabbits-park",
+      "name": "彰化百果山喔熊遊憩區（兔馬鹿公園周邊）",
+      "city": "彰化縣",
+      "district": "員林市",
+      "category": "共融公園",
+      "address": "彰化縣員林市出水巷12號",
+      "lat": 23.9516,
+      "lng": 120.6064,
+      "openTime": "24 小時開放",
+      "ticketInfo": "免費入園",
+      "description": "以台灣喔熊與水果意象全新改造的經典溜滑梯樂園！26 公尺超長管狀溜滑梯、無障礙攀爬山丘、跳跳床與大片樹蔭休憩涼亭，是彰化週末最夯免費親子點。",
+      "imageUrl": "",
+      "source": "curated",
+      "rating": 4.4,
+      "reviewCount": 5120,
+      "ratingUpdatedAt": "2026-12",
+      "endorsements": [
+        {
+          "media": "輕旅行",
+          "title": "彰化員林免費親子公園！全新改造百果山溜滑梯重磅回歸",
+          "url": "https://travel.yam.com/search?q=%E7%99%BE%E6%9E%9C%E5%B1%B1%E6%BA%9C%E6%BB%91%E6%A2%AF"
+        }
+      ],
+      "tags": [
+        "免費入園",
+        "推車友善",
+        "附停車場",
+        "適合0-3歲",
+        "適合4-8歲",
+        "適合9歲以上"
+      ]
+    },
+    {
+      "id": "curated-formosan-aboriginal-culture-village",
+      "name": "九族文化村",
+      "city": "南投縣",
+      "district": "魚池鄉",
+      "category": "遊樂園",
+      "address": "南投縣魚池鄉金天巷45號",
+      "lat": 23.8689,
+      "lng": 120.9481,
+      "openTime": "09:30–17:00",
+      "ticketInfo": "成人票 NT$980、兒童票 NT$780（含日月潭纜車來回搭乘）",
+      "description": "結合原住民族文化體驗、西班牙海岸戲水遊具與室內「阿拉丁廣場」的森林主題樂園！下雨時可在超大室內廣場暢玩旋轉木馬與海盜船，還能搭纜車俯瞰日月潭。",
+      "imageUrl": "",
+      "source": "curated",
+      "rating": 4.5,
+      "reviewCount": 36900,
+      "ratingUpdatedAt": "2026-12",
+      "endorsements": [
+        {
+          "media": "微笑台灣",
+          "title": "南投日月潭親子必遊：九族文化村與高空纜車",
+          "url": "https://smiletaiwan.cw.com.tw/search?q=%E4%B9%9D%E6%97%8F%E6%96%87%E5%8C%96%E6%9D%91"
+        }
+      ],
+      "tags": [
+        "推車友善",
+        "有哺乳室",
+        "附停車場",
+        "適合4-8歲",
+        "適合9歲以上"
+      ]
+    },
+    {
+      "id": "curated-janfusun-fancyworld",
+      "name": "劍湖山世界主題樂園",
+      "city": "雲林縣",
+      "district": "古坑鄉",
+      "category": "遊樂園",
+      "address": "雲林縣古坑鄉永光村大湖口67號",
+      "lat": 23.6197,
+      "lng": 120.5761,
+      "openTime": "09:00–17:00",
+      "ticketInfo": "全票 NT$999、幼童票（3-6歲）NT$499、未滿3歲免費",
+      "description": "雲嘉地區指標性親子樂園！除了著名摩天輪，更設有專屬室內的「兒童玩國」百坪冷氣球池、皇家馬車、飛天法寶與夏季小威の海盜村水樂園，老少咸宜。",
+      "imageUrl": "",
+      "source": "curated",
+      "rating": 4.3,
+      "reviewCount": 27400,
+      "ratingUpdatedAt": "2026-12",
+      "endorsements": [
+        {
+          "media": "輕旅行",
+          "title": "雲林古坑親子放電：劍湖山兒童玩國室內不怕曬攻略",
+          "url": "https://travel.yam.com/search?q=%E5%8A%8D%E6%B9%96%E5%B1%B1%E4%B8%96%E7%95%8C"
+        }
+      ],
+      "tags": [
+        "推車友善",
+        "有哺乳室",
+        "附停車場",
+        "適合0-3歲",
+        "適合4-8歲",
+        "適合9歲以上"
+      ]
+    },
+    {
+      "id": "curated-npm-south",
+      "name": "國立故宮博物院南部院區（故宮南院）",
+      "city": "嘉義縣",
+      "district": "太保市",
+      "category": "博物館/科教館",
+      "address": "嘉義縣太保市故宮大道888號",
+      "lat": 23.4728,
+      "lng": 120.2943,
+      "openTime": "週二至週五 09:00–17:00；週末及國定假日 09:00–18:00（週一休館）",
+      "ticketInfo": "全票 NT$150，未滿18歲免費；兒童創意中心與戶外遊戲場免費",
+      "description": "超乎想像好玩的親子博物館！一樓「兒童創意中心」全免費，可體驗亞洲服飾換裝、陶瓷拼圖與互動投影；戶外更有白螺沙灣沙坑、紅魔毯溜滑梯與夏季水舞秀。",
+      "imageUrl": "",
+      "source": "curated",
+      "rating": 4.6,
+      "reviewCount": 22900,
+      "ratingUpdatedAt": "2026-12",
+      "endorsements": [
+        {
+          "media": "親子天下",
+          "title": "嘉義最強免費室內外親子場域：故宮南院兒童創意中心＋白螺沙灣",
+          "url": "https://www.parenting.com.tw/search?keyword=%E6%95%85%E5%AE%AE%E5%8D%97%E9%99%A2"
+        }
+      ],
+      "tags": [
+        "室內冷氣",
+        "雨天備案",
+        "免費入園",
+        "推車友善",
+        "有哺乳室",
+        "附停車場",
+        "適合0-3歲",
+        "適合4-8歲",
+        "適合9歲以上"
+      ]
+    },
+    {
+      "id": "curated-chimei-museum",
+      "name": "奇美博物館",
+      "city": "臺南市",
+      "district": "仁德區",
+      "category": "博物館/科教館",
+      "address": "臺南市仁德區文華路二段66號",
+      "lat": 22.9347,
+      "lng": 120.226,
+      "openTime": "09:30–17:30（週三休館）",
+      "ticketInfo": "常設展全票 NT$200、臺南市民與未滿7歲免費；戶外都會公園免費",
+      "description": "南台灣最夢幻的歐風純白博物館！館內動物廳與兵器廳深受大小孩著迷，館外大片綠蔭湖畔草地更是全家野餐看鴨子、推推車散步的極致享受。",
+      "imageUrl": "",
+      "source": "curated",
+      "rating": 4.7,
+      "reviewCount": 58400,
+      "ratingUpdatedAt": "2026-12",
+      "endorsements": [
+        {
+          "media": "親子天下",
+          "title": "台南親子質感一日遊：奇美博物館動物廳＋草地野餐指南",
+          "url": "https://www.parenting.com.tw/search?keyword=%E5%A5%87%E7%BE%8E%E5%8D%9A%E7%89%A9%E9%A4%A8"
+        },
+        {
+          "media": "微笑台灣",
+          "title": "台南都會公園與奇美博物館：藝術與自然交織的親子天堂",
+          "url": "https://smiletaiwan.cw.com.tw/search?q=%E5%A5%87%E7%BE%8E%E5%8D%9A%E7%89%A9%E9%A4%A8"
+        }
+      ],
+      "tags": [
+        "室內冷氣",
+        "雨天備案",
+        "推車友善",
+        "有哺乳室",
+        "附停車場",
+        "適合0-3歲",
+        "適合4-8歲",
+        "適合9歲以上"
+      ]
+    },
+    {
+      "id": "curated-tainan-zuozhen-fossil-park",
+      "name": "臺南左鎮化石園區",
+      "city": "臺南市",
+      "district": "左鎮區",
+      "category": "博物館/科教館",
+      "address": "臺南市左鎮區榮和里61-23號",
+      "lat": 23.0558,
+      "lng": 120.4106,
+      "openTime": "09:00–17:00（週二休館）",
+      "ticketInfo": "全票 NT$100、優惠票 NT$70、未滿6歲免費",
+      "description": "全國唯一的化石主題親子博物館！五大展館擁有超壯觀鹿群奔騰中庭、史前長毛象與鯨魚化石，並設有互動彩繪投影與兒童考古沙坑，恐龍化石迷必衝。",
+      "imageUrl": "",
+      "source": "curated",
+      "rating": 4.5,
+      "reviewCount": 13450,
+      "ratingUpdatedAt": "2026-12",
+      "endorsements": [
+        {
+          "media": "食尚玩家",
+          "title": "台南室內雨備超推！左鎮化石園區互動彩繪＋巨獸化石",
+          "url": "https://supertaste.tvbs.com.tw/search/%E5%B7%A6%E9%8E%AE%E5%8C%96%E7%9F%B3%E5%9C%92%E5%8D%80"
+        }
+      ],
+      "tags": [
+        "室內冷氣",
+        "雨天備案",
+        "推車友善",
+        "有哺乳室",
+        "附停車場",
+        "適合4-8歲",
+        "適合9歲以上"
+      ]
+    },
+    {
+      "id": "curated-tainan-tree-valley-farm",
+      "name": "樹谷生活科學館 ＆ 樹谷農場",
+      "city": "臺南市",
+      "district": "新市區",
+      "category": "博物館/科教館",
+      "address": "臺南市新市區中心東路12號",
+      "lat": 23.0956,
+      "lng": 120.2683,
+      "openTime": "週二至週日 09:00–17:00（週一休館）",
+      "ticketInfo": "科學館全票 NT$60（6歲以下免費）；樹谷農場入園 NT$80",
+      "description": "南台灣首座以骨骼標本與恐龍為主題的科學館，還可租借平板體驗恐龍 AR 探索！步行 1 分鐘就是樹谷農場，能餵食小馬、梅花鹿與迷你羊，動靜皆宜。",
+      "imageUrl": "",
+      "source": "curated",
+      "rating": 4.4,
+      "reviewCount": 9380,
+      "ratingUpdatedAt": "2026-12",
+      "endorsements": [
+        {
+          "media": "媽媽經",
+          "title": "台南銅板價親子一日遊：樹谷恐龍館＋餵動物農場",
+          "url": "https://mamaclub.com/?s=%E6%A8%B9%E8%B0%B7%E7%94%9F%E6%B4%BB%E7%A7%91%E5%AD%B8%E9%A4%A8"
+        }
+      ],
+      "tags": [
+        "室內冷氣",
+        "雨天備案",
+        "推車友善",
+        "有哺乳室",
+        "附停車場",
+        "適合0-3歲",
+        "適合4-8歲",
+        "適合9歲以上"
+      ]
+    },
+    {
+      "id": "curated-nstm-kaohsiung",
+      "name": "國立科學工藝博物館（高雄科工館）",
+      "city": "高雄市",
+      "district": "三民區",
+      "category": "博物館/科教館",
+      "address": "高雄市三民區九如一路720號",
+      "lat": 22.6416,
+      "lng": 120.3227,
+      "openTime": "09:00–17:00（週一休館）",
+      "ticketInfo": "常設展全票 NT$120、未滿6歲免費；熱雪天堂探索樂園另購票",
+      "description": "高雄最強室內避暑與雨天備案！除有超刺激 6 樓高立體螺旋溜滑梯、兒童科學園與交通夢想館外，特展區「熱雪天堂」還能體驗堆雪與三層體能攀爬架。",
+      "imageUrl": "",
+      "source": "curated",
+      "rating": 4.6,
+      "reviewCount": 26500,
+      "ratingUpdatedAt": "2026-12",
+      "endorsements": [
+        {
+          "media": "親子天下",
+          "title": "高雄雨天必玩室內景點：科工館兒童科學園＋熱雪天堂全紀錄",
+          "url": "https://www.parenting.com.tw/search?keyword=%E9%AB%98%E9%9B%84%E7%A7%91%E5%B7%A5%E9%A4%A8"
+        }
+      ],
+      "tags": [
+        "室內冷氣",
+        "雨天備案",
+        "推車友善",
+        "有哺乳室",
+        "附停車場",
+        "適合0-3歲",
+        "適合4-8歲",
+        "適合9歲以上"
+      ]
+    },
+    {
+      "id": "curated-shoushan-zoo",
+      "name": "高雄壽山動物園",
+      "city": "高雄市",
+      "district": "鼓山區",
+      "category": "動物園/農場",
+      "address": "高雄市鼓山區萬壽路350號",
+      "lat": 22.6345,
+      "lng": 120.2747,
+      "openTime": "09:00–17:00（週一休園）",
+      "ticketInfo": "全票 NT$40、半票 NT$20、未滿6歲免費",
+      "description": "全面改造重生的「新動物園運動」代表作！440 公尺純白空中漫步長廊讓孩子居高臨下觀察黑熊、水豚與黑猩猩，還有超人氣親水廣場與平價高質感空間。",
+      "imageUrl": "",
+      "source": "curated",
+      "rating": 4.5,
+      "reviewCount": 24800,
+      "ratingUpdatedAt": "2026-12",
+      "endorsements": [
+        {
+          "media": "食尚玩家",
+          "title": "40元玩翻天！高雄壽山動物園空中長廊＋親水廣場攻略",
+          "url": "https://supertaste.tvbs.com.tw/search/%E5%A3%BD%E5%B1%B1%E5%8B%95%E7%89%A9%E5%9C%92"
+        }
+      ],
+      "tags": [
+        "推車友善",
+        "有哺乳室",
+        "附停車場",
+        "適合0-3歲",
+        "適合4-8歲",
+        "適合9歲以上"
+      ]
+    },
+    {
+      "id": "curated-weiwuying-park",
+      "name": "衛武營都會公園 共融遊戲場",
+      "city": "高雄市",
+      "district": "鳳山區",
+      "category": "共融公園",
+      "address": "高雄市鳳山區輜汽路281號",
+      "lat": 22.6208,
+      "lng": 120.3435,
+      "openTime": "24 小時開放",
+      "ticketInfo": "免費入園",
+      "description": "佔地 47 公頃的城市森林公園，設有全新森林意象共融遊戲場、鳥巢鞦韆、沙坑與大草坪，緊鄰衛武營國家藝術文化中心，捷運直達且可搭配室內兒童藝文展覽。",
+      "imageUrl": "",
+      "source": "curated",
+      "rating": 4.6,
+      "reviewCount": 19700,
+      "ratingUpdatedAt": "2026-12",
+      "endorsements": [
+        {
+          "media": "微笑台灣",
+          "title": "高雄鳳山親子綠洲：衛武營都會公園散步與放電提案",
+          "url": "https://smiletaiwan.cw.com.tw/search?q=%E8%A1%9B%E6%AD%A6%E7%87%9F%E9%83%BD%E6%9C%83%E5%85%AC%E5%9C%92"
+        }
+      ],
+      "tags": [
+        "免費入園",
+        "推車友善",
+        "附停車場",
+        "適合0-3歲",
+        "適合4-8歲",
+        "適合9歲以上"
+      ]
+    },
+    {
+      "id": "curated-kaohsiung-ballpit-e7play",
+      "name": "義大遊樂世界（特洛伊城堡室內親子館）",
+      "city": "高雄市",
+      "district": "大樹區",
+      "category": "室內球池/親子館",
+      "address": "高雄市大樹區學城路一段10號",
+      "lat": 22.7303,
+      "lng": 120.4087,
+      "openTime": "09:00–17:30",
+      "ticketInfo": "全票 NT$899、學童票 NT$580、幼童票 NT$450、未滿3歲免費",
+      "description": "全台最大室內親子遊樂館「特洛伊城堡」就藏在義大！高達 7 層樓全室內空調，包含救火急先鋒、迷你小火車、旋轉飛車與室內球池，烈日下雨都能爽玩。",
+      "imageUrl": "",
+      "source": "curated",
+      "rating": 4.4,
+      "reviewCount": 31200,
+      "ratingUpdatedAt": "2026-12",
+      "endorsements": [
+        {
+          "media": "KKday 部落格",
+          "title": "高雄義大遊樂世界親子攻略：特洛伊城堡室內必玩清單",
+          "url": "https://www.kkday.com/zh-tw/blog/?s=%E7%BE%A9%E5%A4%A7%E9%81%8A%E6%A8%82%E4%B8%96%E7%95%8C"
+        }
+      ],
+      "tags": [
+        "室內冷氣",
+        "雨天備案",
+        "推車友善",
+        "有哺乳室",
+        "附停車場",
+        "適合0-3歲",
+        "適合4-8歲",
+        "適合9歲以上"
+      ]
+    },
+    {
+      "id": "curated-nmmba-pingtung",
+      "name": "國立海洋生物博物館（屏東海生館）",
+      "city": "屏東縣",
+      "district": "車城鄉",
+      "category": "動物園/農場",
+      "address": "屏東縣車城鄉後灣村後灣路2號",
+      "lat": 22.0462,
+      "lng": 120.6991,
+      "openTime": "09:00–17:30（暑假 09:00–18:00）",
+      "ticketInfo": "全票 NT$450、優待票 NT$250、未滿6歲免費",
+      "description": "台灣親子旅行清單必訪 NO.1 的世界級海洋館！擁有亞洲最長海底隧道、巨藻林大洋池、可愛白鯨與極地企鵝館，還能報名「夜宿海生館」與魚群共眠。",
+      "imageUrl": "",
+      "source": "curated",
+      "rating": 4.6,
+      "reviewCount": 49500,
+      "ratingUpdatedAt": "2026-12",
+      "endorsements": [
+        {
+          "media": "親子天下",
+          "title": "一生必帶孩子體驗一次！屏東海生館＋夜宿海底隧道完整攻略",
+          "url": "https://www.parenting.com.tw/search?keyword=%E5%B1%8F%E6%9D%B1%E6%B5%B7%E7%94%9F%E9%A4%A8"
+        },
+        {
+          "media": "微笑台灣",
+          "title": "走進湛藍海底世界：國立海洋生物博物館親子深度遊",
+          "url": "https://smiletaiwan.cw.com.tw/search?q=%E6%B5%B7%E7%94%9F%E9%A4%A8"
+        }
+      ],
+      "tags": [
+        "室內冷氣",
+        "雨天備案",
+        "推車友善",
+        "有哺乳室",
+        "附停車場",
+        "適合0-3歲",
+        "適合4-8歲",
+        "適合9歲以上"
+      ]
+    },
+    {
+      "id": "curated-pingtung-county-park",
+      "name": "屏東縣民公園 共融遊戲場",
+      "city": "屏東縣",
+      "district": "屏東市",
+      "category": "共融公園",
+      "address": "屏東縣屏東市台糖街2號",
+      "lat": 22.6557,
+      "lng": 120.4958,
+      "openTime": "24 小時開放",
+      "ticketInfo": "免費入園",
+      "description": "榮獲多項國際設計大獎的糖廠遺址轉型水岸公園！寬闊的沙坑共融區擁有超大彈跳床、多樣攀爬網、戲水秘境與夜間光影地坑，散步推車超順暢。",
+      "imageUrl": "",
+      "source": "curated",
+      "rating": 4.6,
+      "reviewCount": 12800,
+      "ratingUpdatedAt": "2026-12",
+      "endorsements": [
+        {
+          "media": "微笑台灣",
+          "title": "拿遍國際建築獎的親子公園！屏東縣民公園玩水放電地圖",
+          "url": "https://smiletaiwan.cw.com.tw/search?q=%E5%B1%8F%E6%9D%B1%E7%B8%A3%E6%B0%91%E5%85%AC%E5%9C%92"
+        }
+      ],
+      "tags": [
+        "免費入園",
+        "推車友善",
+        "附停車場",
+        "適合0-3歲",
+        "適合4-8歲",
+        "適合9歲以上"
+      ]
+    },
+    {
+      "id": "curated-yilan-ncfta",
+      "name": "國立傳統藝術中心 宜蘭傳藝園區",
+      "city": "宜蘭縣",
+      "district": "五結鄉",
+      "category": "博物館/科教館",
+      "address": "宜蘭縣五結鄉五濱路二段201號",
+      "lat": 24.6858,
+      "lng": 121.8242,
+      "openTime": "09:00–18:00",
+      "ticketInfo": "普通票 NT$150、縣民票 NT$100、未滿6歲免費",
+      "description": "集結古色古香老街、每天精彩陣頭與戲劇踩街演出、親子手作 DIY（彩繪陀螺、捏麵人、藍染）與冬山河遊船體驗，多數展館有遮雨騎樓，宜蘭雨天也照玩。",
+      "imageUrl": "",
+      "source": "curated",
+      "rating": 4.4,
+      "reviewCount": 41200,
+      "ratingUpdatedAt": "2026-12",
+      "endorsements": [
+        {
+          "media": "親子天下",
+          "title": "宜蘭親子必訪經典！傳藝中心 DIY 手作＋踩街表演時間表",
+          "url": "https://www.parenting.com.tw/search?keyword=%E5%AE%9C%E8%98%AD%E5%82%B3%E8%97%9D%E4%B8%AD%E5%BF%83"
+        },
+        {
+          "media": "食尚玩家",
+          "title": "宜蘭五結一日遊：傳藝中心吃喝玩樂＋必玩 DIY 推薦",
+          "url": "https://supertaste.tvbs.com.tw/search/%E5%AE%9C%E8%98%AD%E5%82%B3%E8%97%9D"
+        }
+      ],
+      "tags": [
+        "雨天備案",
+        "推車友善",
+        "有哺乳室",
+        "附停車場",
+        "適合0-3歲",
+        "適合4-8歲",
+        "適合9歲以上"
+      ]
+    },
+    {
+      "id": "curated-yilan-lanyang-museum",
+      "name": "蘭陽博物館",
+      "city": "宜蘭縣",
+      "district": "頭城鎮",
+      "category": "博物館/科教館",
+      "address": "宜蘭縣頭城鎮青雲路三段750號",
+      "lat": 24.8689,
+      "lng": 121.8323,
+      "openTime": "09:00–17:00（週三休館）",
+      "ticketInfo": "全票 NT$100、兒童考古探索廳 NT$50、未滿6歲免費",
+      "description": "以單面山為靈感的超美建築！館內設有專為親子打造的「兒童考古探索廳」，可以親手體驗挖掘砂池、認識宜蘭山海平原生生態，是頭城雨天最佳選擇。",
+      "imageUrl": "",
+      "source": "curated",
+      "rating": 4.4,
+      "reviewCount": 21700,
+      "ratingUpdatedAt": "2026-12",
+      "endorsements": [
+        {
+          "media": "微笑台灣",
+          "title": "宜蘭頭城雨天備案：蘭陽博物館兒童考古探索廳",
+          "url": "https://smiletaiwan.cw.com.tw/search?q=%E8%98%AD%E9%99%BD%E5%8D%9A%E7%89%A9%E9%A4%A8"
+        }
+      ],
+      "tags": [
+        "室內冷氣",
+        "雨天備案",
+        "推車友善",
+        "有哺乳室",
+        "附停車場",
+        "適合4-8歲",
+        "適合9歲以上"
+      ]
+    },
+    {
+      "id": "curated-yilan-bambi-land",
+      "name": "斑比山丘",
+      "city": "宜蘭縣",
+      "district": "冬山鄉",
+      "category": "動物園/農場",
+      "address": "宜蘭縣冬山鄉下湖路285號",
+      "lat": 24.6443,
+      "lng": 121.7336,
+      "openTime": "平日 10:00–17:00；週末 09:00–17:00",
+      "ticketInfo": "全票 NT$200（含體驗飼料兌換券）、優待票 NT$50、未滿5歲免費",
+      "description": "宜蘭最受歡迎的療癒系梅花鹿與水豚生態園區！環境乾淨無異味、動線完善且工作人員熱心引導，還有超可愛求愛籤詩體驗與質感咖啡廳。",
+      "imageUrl": "",
+      "source": "curated",
+      "rating": 4.6,
+      "reviewCount": 13500,
+      "ratingUpdatedAt": "2026-12",
+      "endorsements": [
+        {
+          "media": "食尚玩家",
+          "title": "宜蘭冬山超萌水豚＋梅花鹿！斑比山丘預約與親子攻略",
+          "url": "https://supertaste.tvbs.com.tw/search/%E6%96%91%E6%AF%94%E5%B1%B1%E4%B8%98"
+        }
+      ],
+      "tags": [
+        "推車友善",
+        "附停車場",
+        "適合0-3歲",
+        "適合4-8歲",
+        "適合9歲以上"
+      ]
+    },
+    {
+      "id": "curated-hualien-farglory-ocean-park",
+      "name": "花蓮遠雄海洋公園",
+      "city": "花蓮縣",
+      "district": "壽豐鄉",
+      "category": "遊樂園",
+      "address": "花蓮縣壽豐鄉鹽寮村福德189號",
+      "lat": 23.9001,
+      "lng": 121.6051,
+      "openTime": "09:30–17:00",
+      "ticketInfo": "全票 NT$990、幼童票（3-6歲）NT$490、未滿3歲免費",
+      "description": "面向湛藍太平洋的東台灣指標主題樂園！必看美人魚實境秀、海豚與海獅生態解說、探險島水族館與纜車看海，並規劃幼童專屬的「海盜灣與海底王國」遊戲區。",
+      "imageUrl": "",
+      "source": "curated",
+      "rating": 4.4,
+      "reviewCount": 28600,
+      "ratingUpdatedAt": "2026-12",
+      "endorsements": [
+        {
+          "media": "親子天下",
+          "title": "花蓮親子旅行必排！遠雄海洋公園表演時刻與玩樂攻略",
+          "url": "https://www.parenting.com.tw/search?keyword=%E9%81%A0%E9%9B%84%E6%B5%B7%E6%B4%8B%E5%85%AC%E5%9C%92"
+        }
+      ],
+      "tags": [
+        "推車友善",
+        "有哺乳室",
+        "附停車場",
+        "適合0-3歲",
+        "適合4-8歲",
+        "適合9歲以上"
+      ]
+    },
+    {
+      "id": "curated-taitung-chulu-ranch",
+      "name": "臺東初鹿牧場",
+      "city": "臺東縣",
+      "district": "卑南鄉",
+      "category": "動物園/農場",
+      "address": "臺東縣卑南鄉明峰村牧場1號",
+      "lat": 22.8617,
+      "lng": 121.0977,
+      "openTime": "08:00–17:00",
+      "ticketInfo": "平日全票 NT$100、假日全票 NT$200、未滿6歲免費",
+      "description": "東台灣最遼闊的高台草原牧場！小朋友最愛滑草體驗、餵食乳牛與小羊、乘坐森林馬車，現場更能品嚐香醇初鹿鮮奶霜淇淋，視野療癒又自在。",
+      "imageUrl": "",
+      "source": "curated",
+      "rating": 4.3,
+      "reviewCount": 14900,
+      "ratingUpdatedAt": "2026-12",
+      "endorsements": [
+        {
+          "media": "微笑台灣",
+          "title": "台東縱谷親子慢旅：初鹿牧場滑草喝鮮奶",
+          "url": "https://smiletaiwan.cw.com.tw/search?q=%E5%88%9D%E9%B9%BF%E7%89%A7%E5%A0%B4"
+        }
+      ],
+      "tags": [
+        "推車友善",
+        "有哺乳室",
+        "附停車場",
+        "適合0-3歲",
+        "適合4-8歲",
+        "適合9歲以上"
+      ]
+    },
+    {
+      "id": "curated-penghu-aquarium",
+      "name": "澎湖水族館",
+      "city": "澎湖縣",
+      "district": "白沙鄉",
+      "category": "動物園/農場",
+      "address": "澎湖縣白沙鄉岐頭村58號",
+      "lat": 23.6437,
+      "lng": 119.6054,
+      "openTime": "09:00–17:00",
+      "ticketInfo": "全票 NT$300、優待票 NT$210、未滿6歲免費",
+      "description": "離島親子避暑首選室內水族館！主打 14 公尺拱形海底隧道、每日大洋池餵魚秀與專為小朋友設計的潮間帶觸摸池，近距離認識海星、海膽與熱帶魚。",
+      "imageUrl": "",
+      "source": "curated",
+      "rating": 4.3,
+      "reviewCount": 6850,
+      "ratingUpdatedAt": "2026-12",
+      "endorsements": [
+        {
+          "media": "輕旅行",
+          "title": "澎湖親子室內避暑必去！澎湖水族館餵魚秀與觸摸池",
+          "url": "https://travel.yam.com/search?q=%E6%BE%8E%E6%B9%96%E6%B0%B4%E6%97%8F%E9%A4%A8"
+        }
+      ],
+      "tags": [
+        "室內冷氣",
+        "雨天備案",
+        "推車友善",
+        "有哺乳室",
+        "附停車場",
+        "適合0-3歲",
+        "適合4-8歲",
+        "適合9歲以上"
+      ]
+    }
+  ]
+}

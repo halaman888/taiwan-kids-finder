@@ -1,0 +1,65 @@
+name: 推薦新親子景點
+description: 推薦您口袋裡超棒的台灣親子景點、共融公園或雨天球池，審核後將加入 spots-curated.json！
+title: "[景點推薦] "
+labels: ["spot-submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感謝您分享親子好去處！填寫以下資訊後，站長會快速核對並加入「童遊台灣」精選資料庫。
+  - type: input
+    id: name
+    attributes:
+      label: 景點名稱
+      placeholder: 例如：大安森林公園 共融式兒童遊戲場
+    validations:
+      required: true
+  - type: input
+    id: city
+    attributes:
+      label: 所在縣市與行政區
+      placeholder: 例如：臺北市 大安區
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: 景點類型
+      options:
+        - 共融公園
+        - 遊樂園
+        - 動物園/農場
+        - 博物館/科教館
+        - 室內球池/親子館
+    validations:
+      required: true
+  - type: input
+    id: maps-url
+    attributes:
+      label: Google 地圖連結與目前星等（選填）
+      placeholder: 例如：4.6★ (3,200 則) https://maps.app.goo.gl/...
+  - type: input
+    id: media-url
+    attributes:
+      label: 媒體或部落客推薦文章連結（選填）
+      placeholder: 例如：親子天下 / 食尚玩家 / 部落格開箱文章網址
+  - type: checkboxes
+    id: tags
+    attributes:
+      label: 適合的親子標籤（可複選）
+      options:
+        - label: 室內冷氣 / 雨天備案
+        - label: 免費入園
+        - label: 推車友善
+        - label: 有哺乳室
+        - label: 附停車場
+        - label: 適合0-3歲
+        - label: 適合4-8歲
+        - label: 適合9歲以上
+  - type: textarea
+    id: notes
+    attributes:
+      label: 推薦原因、票價或爸媽實用提醒
+      placeholder: 分享實際帶孩子去玩的亮點、開放時間或停車小撇步...
+    validations:
+      required: true

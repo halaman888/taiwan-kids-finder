@@ -1,0 +1,31 @@
+name: 回報評分更新 / 資訊勘誤
+description: 回報現有景點的 Google 星等更新、營業時間異動、歇業或補充媒體報導連結。
+title: "[資訊更新] "
+labels: ["data-update"]
+body:
+  - type: input
+    id: spot-name
+    attributes:
+      label: 景點名稱與 ID
+      placeholder: 會由網站「回報評分更新」按鈕自動帶入
+    validations:
+      required: true
+  - type: input
+    id: city
+    attributes:
+      label: 所在縣市
+    validations:
+      required: false
+  - type: input
+    id: current-rating
+    attributes:
+      label: 網站目前顯示的評分狀態
+    validations:
+      required: false
+  - type: textarea
+    id: details
+    attributes:
+      label: 建議更新內容
+      placeholder: 例如：Google 最新星等已更新為 4.7★ (5,400 則)、週二改為休館、或新增某篇推薦報導連結...
+    validations:
+      required: true

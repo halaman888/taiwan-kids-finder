@@ -1,0 +1,56 @@
+name: Monthly Sync Government Open Data
+
+on:
+  schedule:
+    # 每月 1 日 04:00 Asia/Taipei (UTC+8) = 前一日 20:00 UTC
+    - cron: '0 20 1 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    name: Sync Open Data (Tourism 7777 + Taipei + TDX)
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Run Government Open Data sync script
+        env:
+          TDX_CLIENT_ID: ${{ secrets.TDX_CLIENT_ID }}
+          TDX_CLIENT_SECRET: ${{ secrets.TDX_CLIENT_SECRET }}
+        run: node scripts/sync-gov-data.mjs
+
+      - name: Validate merged catalog
+        run: node scripts/merge-catalog.mjs
+
+      - name: Commit & push if spots-gov.json changed
+        id: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet data/spots-gov.json; then
+            echo "No changes detected in data/spots-gov.json"
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git add data/spots-gov.json
+          git commit -m "chore(data): monthly government Open Data sync"
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+  redeploy:
+    name: Trigger Cloudflare Workers Redeploy
+    needs: sync
+    if: needs.sync.outputs.changed == 'true'
+    uses: ./.github/workflows/deploy.yml
+    secrets: inherit
