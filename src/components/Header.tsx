@@ -21,6 +21,7 @@ interface HeaderProps {
   bookmarkCount: number;
   onOpenPocketList: () => void;
   onOpenRoulette: () => void;
+  onGoHome: () => void;
   theme: 'light' | 'dark';
   onToggleTheme: () => void;
 }
@@ -33,6 +34,7 @@ export function Header({
   bookmarkCount,
   onOpenPocketList,
   onOpenRoulette,
+  onGoHome,
   theme,
   onToggleTheme,
 }: HeaderProps) {
@@ -40,20 +42,30 @@ export function Header({
     <header className="sticky top-0 z-30 border-b border-[#E7DEC9]/80 bg-[#FAF7F2]/94 backdrop-blur-md transition-colors dark:border-stone-800 dark:bg-[#161513]/94">
       <div className="mx-auto max-w-7xl px-3.5 py-2.5 sm:px-6">
         <div className="flex flex-wrap items-center justify-between gap-2.5">
-          {/* Compact Brand Identity */}
-          <div className="flex items-center gap-2">
-            <div className="flex h-8.5 w-8.5 shrink-0 items-center justify-center rounded-xl bg-[#E86A33] text-white shadow-xs shadow-[#E86A33]/25 sm:h-9.5 sm:w-9.5 sm:rounded-2xl">
+          {/* Clickable Brand Identity -> Home */}
+          <a
+            id="brand-home-link"
+            href="/"
+            aria-label="回到童遊台灣首頁"
+            onClick={(e) => {
+              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+              e.preventDefault();
+              onGoHome();
+            }}
+            className="group flex items-center gap-2 rounded-2xl pr-1 transition hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E86A33]/40"
+          >
+            <div className="flex h-8.5 w-8.5 shrink-0 items-center justify-center rounded-xl bg-[#E86A33] text-white shadow-xs shadow-[#E86A33]/25 transition group-hover:scale-104 sm:h-9.5 sm:w-9.5 sm:rounded-2xl">
               <Compass className="h-4.5 w-4.5 sm:h-5 sm:w-5" strokeWidth={2.2} />
             </div>
             <div>
-              <h1 className="font-editorial text-base font-bold leading-tight tracking-tight text-stone-900 sm:text-lg dark:text-stone-100">
+              <h1 className="font-editorial text-base font-bold leading-tight tracking-tight text-stone-900 transition group-hover:text-[#E86A33] sm:text-lg dark:text-stone-100 dark:group-hover:text-[#F58B5B]">
                 童遊台灣
               </h1>
               <p className="hidden text-[11px] font-medium tracking-wide text-stone-500 sm:block dark:text-stone-400">
                 Taiwan Kids Finder・親子景點探索
               </p>
             </div>
-          </div>
+          </a>
 
           {/* Search Bar (2nd row on mobile, centered on desktop) */}
           <div className="order-3 w-full md:order-2 md:max-w-md md:flex-1">

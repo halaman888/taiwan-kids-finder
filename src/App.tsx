@@ -111,6 +111,15 @@ export function App() {
     setFilters(INITIAL_FILTERS);
   };
 
+  const handleGoHome = () => {
+    setFilters(INITIAL_FILTERS);
+    setViewMode('list');
+    setSelectedSpotId(null);
+    setPocketDrawerOpen(false);
+    setRouletteOpen(false);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const handleCardRefreshGoogle = (spot: SpotWithDistance) => {
     if (spot.liveGoogle) {
       setSelectedSpotId(spot.id);
@@ -137,6 +146,7 @@ export function App() {
         bookmarkCount={bookmarkCount}
         onOpenPocketList={() => setPocketDrawerOpen(true)}
         onOpenRoulette={() => setRouletteOpen(true)}
+        onGoHome={handleGoHome}
         theme={theme}
         onToggleTheme={toggleTheme}
       />
