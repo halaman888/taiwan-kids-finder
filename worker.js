@@ -1,9 +1,11 @@
 /**
  * Cloudflare Worker entry for 童遊台灣 (Taiwan Kids Finder)
- * Serves static build output via env.ASSETS with tailored Cache-Control headers
- * for merged JSON datasets and security headers for all responses.
- * Strictly zero external paid API calls at runtime.
+ * - Serves `/api/mood-context` using 100% free live sources (MET Norway weather, TWSE stock index, Google News Taiwan RSS, UTC+8 date)
+ * - Serves static build output via env.ASSETS with Cache-Control and security headers
+ * - Strictly zero paid external API calls
  */
+
+import { buildMoodContext } from './functions/moodContext.js';
 
 const SECURITY_HEADERS = {
   'X-Content-Type-Options': 'nosniff',
@@ -13,12 +15,36 @@ const SECURITY_HEADERS = {
 
 export default {
   async fetch(request, env) {
+    const url = new URL(request.url);
+    const { pathname, searchParams } = url;
+
+    // Free live mood context endpoint for Kids Roulette wheel
+    if (pathname === '/api/mood-context' && request.method === 'GET') {
+      const city = searchParams.get('city') || '臺北市';
+      const payload = await buildMoodContext(city);
+      return new Response(JSON.stringify(payload), {
+        status: 200,
+        headers: {
+          'Content-Type': 'application/json; charset=utf-8',
+          'Cache-Control': 'public, max-age=180, s-maxage=300, stale-while-revalidate=600',
+          ...SECURITY_HEADERS,
+        },
+      });
+    }
+
+    if (pathname.startsWith('/api/')) {
+      return new Response(JSON.stringify({ error: 'Not Found' }), {
+        status: 404,
+        headers: {
+          'Content-Type': 'application/json; charset=utf-8',
+          ...SECURITY_HEADERS,
+        },
+      });
+    }
+
     if (!env.ASSETS) {
       return new Response('Static assets binding missing.', { status: 500 });
     }
-
-    const url = new URL(request.url);
-    const { pathname, searchParams } = url;
 
     // Serve merged static catalog JSON with edge & browser caching
     if (pathname.startsWith('/data/') && pathname.endsWith('.json')) {
@@ -30,7 +56,6 @@ export default {
       const headers = new Headers(assetResponse.headers);
       headers.set('Content-Type', 'application/json; charset=utf-8');
 
-      // When requested with build-time version hash (?v=...), cache aggressively
       if (searchParams.has('v')) {
         headers.set(
           'Cache-Control',

@@ -2,6 +2,7 @@ import { PlusCircle, ShieldCheck } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { FilterBar } from './components/FilterBar';
 import { Header } from './components/Header';
+import { KidsRouletteModal } from './components/KidsRouletteModal';
 import { PocketListDrawer } from './components/PocketListDrawer';
 import { SpotDetailModal } from './components/SpotDetailModal';
 import { SpotGrid } from './components/SpotGrid';
@@ -38,6 +39,7 @@ export function App() {
   const [viewMode, setViewMode] = useState<ViewMode>('list');
   const [selectedSpot, setSelectedSpot] = useState<SpotWithDistance | null>(null);
   const [pocketDrawerOpen, setPocketDrawerOpen] = useState(false);
+  const [rouletteOpen, setRouletteOpen] = useState(false);
 
   const allSpots = catalog?.spots ?? [];
 
@@ -99,6 +101,7 @@ export function App() {
         onViewModeChange={setViewMode}
         bookmarkCount={bookmarkCount}
         onOpenPocketList={() => setPocketDrawerOpen(true)}
+        onOpenRoulette={() => setRouletteOpen(true)}
         theme={theme}
         onToggleTheme={toggleTheme}
       />
@@ -116,6 +119,7 @@ export function App() {
           geoStatus={geoStatus}
           geoMessage={geoMessage}
           onRequestLocation={handleRequestLocation}
+          onOpenRoulette={() => setRouletteOpen(true)}
         />
 
         {/* Main Content: List or Interactive Map */}
@@ -188,6 +192,16 @@ export function App() {
           </a>
         </div>
       </footer>
+
+      {/* Kids Roulette Modal */}
+      <KidsRouletteModal
+        isOpen={rouletteOpen}
+        allSpots={allSpots}
+        activeCity={filters.city}
+        activeDistrict={filters.district}
+        onClose={() => setRouletteOpen(false)}
+        onSelectSpot={handleSelectSpotFromDrawer}
+      />
 
       {/* Detail Modal / Mobile Bottom Sheet */}
       <SpotDetailModal

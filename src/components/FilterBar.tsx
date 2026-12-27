@@ -10,6 +10,7 @@ import {
   MapPin,
   RotateCcw,
   SlidersHorizontal,
+  Sparkles,
   Star,
   Ticket,
 } from 'lucide-react';
@@ -38,6 +39,7 @@ interface FilterBarProps {
   geoStatus: GeoStatus;
   geoMessage: string | null;
   onRequestLocation: () => void;
+  onOpenRoulette: () => void;
 }
 
 function QuickTagIcon({ tagKey }: { tagKey: QuickTagKey }) {
@@ -68,6 +70,7 @@ export function FilterBar({
   geoStatus,
   geoMessage,
   onRequestLocation,
+  onOpenRoulette,
 }: FilterBarProps) {
   const [mobileAdvancedOpen, setMobileAdvancedOpen] = useState(false);
 
@@ -387,7 +390,7 @@ export function FilterBar({
         </div>
       </div>
 
-      {/* Slim Result Count Bar */}
+      {/* Slim Result Count + Roulette Trigger Bar */}
       <div className="mt-2.5 flex items-center justify-between gap-2 border-t border-[#EFE8DA] pt-2 text-xs text-stone-600 dark:border-stone-800 dark:text-stone-400">
         <p className="truncate">
           {filters.city !== '全部' && (
@@ -404,17 +407,28 @@ export function FilterBar({
           )}
         </p>
 
-        {hasAnyFilter && (
+        <div className="flex shrink-0 items-center gap-2">
+          {hasAnyFilter && (
+            <button
+              id="reset-filters-btn"
+              type="button"
+              onClick={onReset}
+              className="inline-flex items-center gap-1 font-semibold text-stone-500 transition hover:text-[#E86A33] dark:text-stone-400"
+            >
+              <RotateCcw className="h-3 w-3" />
+              <span>重設</span>
+            </button>
+          )}
           <button
-            id="reset-filters-btn"
+            id="open-roulette-btn"
             type="button"
-            onClick={onReset}
-            className="inline-flex shrink-0 items-center gap-1 font-semibold text-[#E86A33] transition hover:text-[#D45822]"
+            onClick={onOpenRoulette}
+            className="inline-flex items-center gap-1 rounded-full bg-[#E86A33] px-3 py-1 text-[11px] font-bold text-white shadow-2xs transition hover:bg-[#D45822]"
           >
-            <RotateCcw className="h-3 w-3" />
-            <span>重設</span>
+            <Sparkles className="h-3 w-3" />
+            <span>靈感轉盤</span>
           </button>
-        )}
+        </div>
       </div>
     </section>
   );

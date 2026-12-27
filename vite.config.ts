@@ -4,6 +4,7 @@ import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { buildMergedCatalog } from './scripts/merge-catalog.mjs';
+import { buildMoodContext } from './functions/moodContext.js';
 
 function loadCatalog() {
   const { payload, version } = buildMergedCatalog({
@@ -43,11 +44,25 @@ function staticKidsCatalogPlugin(): Plugin {
         }
       });
 
-      server.middlewares.use((req, res, next) => {
+      server.middlewares.use(async (req, res, next) => {
         if (req.url && req.url.split('?')[0] === '/data/spots.json') {
           res.setHeader('Content-Type', 'application/json; charset=utf-8');
           res.setHeader('Cache-Control', 'no-cache');
           res.end(cached.json);
+          return;
+        }
+        if (req.url && req.url.split('?')[0] === '/api/mood-context') {
+          try {
+            const url = new URL(req.url, 'http://localhost');
+            const city = url.searchParams.get('city') || '臺北市';
+            const payload = await buildMoodContext(city);
+            res.setHeader('Content-Type', 'application/json; charset=utf-8');
+            res.setHeader('Cache-Control', 'no-cache');
+            res.end(JSON.stringify(payload));
+          } catch (err) {
+            res.statusCode = 500;
+            res.end(JSON.stringify({ ok: false, error: String(err) }));
+          }
           return;
         }
         next();

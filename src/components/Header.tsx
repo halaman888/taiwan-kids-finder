@@ -6,6 +6,7 @@ import {
   Moon,
   PlusCircle,
   Search,
+  Sparkles,
   Sun,
   X,
 } from 'lucide-react';
@@ -19,6 +20,7 @@ interface HeaderProps {
   onViewModeChange: (mode: ViewMode) => void;
   bookmarkCount: number;
   onOpenPocketList: () => void;
+  onOpenRoulette: () => void;
   theme: 'light' | 'dark';
   onToggleTheme: () => void;
 }
@@ -30,6 +32,7 @@ export function Header({
   onViewModeChange,
   bookmarkCount,
   onOpenPocketList,
+  onOpenRoulette,
   theme,
   onToggleTheme,
 }: HeaderProps) {
@@ -114,6 +117,17 @@ export function Header({
               </button>
             </div>
 
+            {/* Desktop Roulette Trigger */}
+            <button
+              id="header-open-roulette"
+              type="button"
+              onClick={onOpenRoulette}
+              className="hidden items-center gap-1.5 rounded-full bg-[#E86A33] px-3.5 py-1.5 text-xs font-bold text-white shadow-xs transition hover:bg-[#D45822] md:inline-flex"
+            >
+              <Sparkles className="h-3.5 w-3.5" />
+              <span>靈感轉盤</span>
+            </button>
+
             {/* Pocket List */}
             <button
               id="open-pocket-list"
@@ -137,7 +151,7 @@ export function Header({
               target="_blank"
               rel="noopener noreferrer"
               title="推薦優質親子景點或回報資訊更新"
-              className="hidden items-center gap-1.5 rounded-full bg-[#2C6E58] px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-[#215443] lg:inline-flex"
+              className="hidden items-center gap-1.5 rounded-full bg-[#2C6E58] px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-[#215443] xl:inline-flex"
             >
               <PlusCircle className="h-3.5 w-3.5" />
               <span>推薦好去處</span>
