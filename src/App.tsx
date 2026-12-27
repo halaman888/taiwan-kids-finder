@@ -1,4 +1,4 @@
-import { Award, Database, PlusCircle, ShieldCheck, Star } from 'lucide-react';
+import { PlusCircle, ShieldCheck } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { FilterBar } from './components/FilterBar';
 import { Header } from './components/Header';
@@ -103,40 +103,8 @@ export function App() {
         onToggleTheme={toggleTheme}
       />
 
-      <main className="mx-auto w-full max-w-7xl flex-1 px-4 pb-16 pt-6 sm:px-6 sm:pt-8">
-        {/* Editorial Intro Banner */}
-        <section className="mb-6 flex flex-col justify-between gap-4 md:flex-row md:items-end">
-          <div className="max-w-2xl">
-            <p className="text-xs font-bold tracking-widest text-[#2C6E58] uppercase dark:text-emerald-400">
-              TAIWAN FAMILY GUIDE · 政府開放資料 × 精選媒體口碑
-            </p>
-            <h2 className="font-editorial mt-1.5 text-2xl font-bold leading-snug tracking-tight text-stone-900 sm:text-3xl dark:text-stone-100">
-              這個週末，帶孩子去哪裡安心放電？
-            </h2>
-            <p className="mt-2 text-sm leading-relaxed text-stone-600 dark:text-stone-400">
-              整合全台免費政府 Open Data 與媒體編輯精選高星等親子去處——雨天室內備案、共融公園、動物園與博物館一鍵快篩，點開即導航查看最新 Google 評價。
-            </p>
-          </div>
-
-          {catalog && (
-            <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
-              <span className="inline-flex items-center gap-1.5 rounded-2xl border border-[#E7DEC9] bg-white px-3.5 py-2 text-stone-700 dark:border-stone-800 dark:bg-[#1E1C19] dark:text-stone-300">
-                <Database className="h-3.5 w-3.5 text-[#2C6E58]" />
-                共收錄 <strong className="text-stone-950 dark:text-white">{catalog.stats.total}</strong> 景點
-              </span>
-              <span className="inline-flex items-center gap-1.5 rounded-2xl border border-[#E7DEC9] bg-white px-3.5 py-2 text-stone-700 dark:border-stone-800 dark:bg-[#1E1C19] dark:text-stone-300">
-                <Star className="h-3.5 w-3.5 fill-amber-500 text-amber-500" />
-                4.0★+ 精選 <strong className="text-stone-950 dark:text-white">{catalog.stats.highRatedCount}</strong>
-              </span>
-              <span className="inline-flex items-center gap-1.5 rounded-2xl border border-[#E7DEC9] bg-white px-3.5 py-2 text-stone-700 dark:border-stone-800 dark:bg-[#1E1C19] dark:text-stone-300">
-                <Award className="h-3.5 w-3.5 text-[#E86A33]" />
-                媒體背書 <strong className="text-stone-950 dark:text-white">{catalog.stats.endorsedCount}</strong>
-              </span>
-            </div>
-          )}
-        </section>
-
-        {/* Smart Filter Bar */}
+      <main className="mx-auto w-full max-w-7xl flex-1 px-3.5 pb-14 pt-3 sm:px-6 sm:pt-5">
+        {/* Compact Smart Filter Bar */}
         <FilterBar
           filters={filters}
           onChange={setFilters}
@@ -151,7 +119,7 @@ export function App() {
         />
 
         {/* Main Content: List or Interactive Map */}
-        <section className="mt-6" aria-live="polite">
+        <section className="mt-4 sm:mt-5" aria-live="polite">
           {loading && (
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {Array.from({ length: 6 }).map((_, idx) => (
