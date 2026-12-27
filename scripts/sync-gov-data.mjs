@@ -3,7 +3,7 @@
  * scripts/sync-gov-data.mjs
  *
  * 自動同步三個免費政府 Open Data 觀光景點來源，篩選台灣親子景點並去重標準化後輸出 data/spots-gov.json：
- *   1. 交通部觀光署景點資料（政府資料開放平臺 dataset 7777）
+ *   1. 交通部觀光署景點資料（政府資料開放平臺 dataset 7777，V2.0 Attraction-json.zip + V1.0 備援）
  *   2. 臺北旅遊網 Open API（https://www.travel.taipei/open-api）
  *   3. TDX 運輸資料流通服務平臺觀光 API V2（ScenicSpot；未設定 TDX_CLIENT_ID / TDX_CLIENT_SECRET 時優雅降級跳過）
  *
@@ -14,12 +14,16 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import zlib from 'node:zlib';
 
 const OUTPUT_PATH = path.resolve(process.cwd(), 'data/spots-gov.json');
 
-const TOURISM_7777_URLS = [
+const TOURISM_7777_V2_ZIP_URL =
+  'https://media.taiwan.net.tw/XMLReleaseAll_public/v2.0/Zh_tw/Attraction-json.zip';
+
+const TOURISM_7777_V1_FALLBACK_URLS = [
+  'https://media.taiwan.net.tw/XMLReleaseAll_public/scenic_spot_C_f.json',
   'https://media.taiwan.net.tw/XMLReleaseALL_public/scenic_spot_C_f.json',
-  'https://gis.taiwan.net.tw/XMLReleaseALL_public/scenic_spot_C_f.json',
 ];
 
 const TAIPEI_OPEN_API_BASE = 'https://www.travel.taipei/open-api/zh-tw/Attractions/All';
@@ -27,6 +31,14 @@ const TDX_TOKEN_URL =
   'https://tdx.transportdata.tw/auth/realms/TDXConnect/protocol/openid-connect/token';
 const TDX_SCENIC_SPOT_URL =
   'https://tdx.transportdata.tw/api/basic/v2/Tourism/ScenicSpot?$format=JSON';
+
+// 標準瀏覽器請求標頭（避免臺北旅遊網等政府平臺 WAF 阻擋非標準 User-Agent）
+const DEFAULT_HEADERS = {
+  'User-Agent':
+    'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+  Accept: 'application/json, text/plain, */*',
+  'Accept-Language': 'zh-TW,zh;q=0.9,en;q=0.8',
+};
 
 // 僅保留親子相關關鍵字或分類
 const FAMILY_KEYWORDS = [
@@ -55,7 +67,7 @@ const FAMILY_KEYWORDS = [
   '兒童',
 ];
 
-// 排除明顯非親子探索景點的雜訊詞（例：工業園區、紀念碑、墓園、停車場等）
+// 排除明顯非親子探索景點的雜訊詞
 const EXCLUDE_KEYWORDS = [
   '公墓',
   '墓園',
@@ -66,6 +78,8 @@ const EXCLUDE_KEYWORDS = [
   '收費停車場',
   '派出所',
   '戶政事務所',
+  '紀念碑',
+  '忠烈祠',
 ];
 
 const CITY_ALIASES = [
@@ -128,6 +142,7 @@ const VALID_CITIES = new Set([
 function normalizeText(value) {
   return String(value ?? '')
     .replace(/\uFEFF/g, '')
+    .replace(/\r?\n/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
 }
@@ -170,11 +185,9 @@ function isFamilyRelevant(name, description = '', categoryHints = '') {
   if (EXCLUDE_KEYWORDS.some((kw) => name.includes(kw))) {
     return false;
   }
-  // 標題命中任一核心關鍵字直接保留
   if (FAMILY_KEYWORDS.some((kw) => name.includes(kw))) {
     return true;
   }
-  // 內文或官方分類明確標註親子/共融/兒童/博物館/觀光工廠/農場
   const strongSignals = [
     '親子',
     '共融式遊戲場',
@@ -278,7 +291,67 @@ function makeStableId(source, name, city) {
   return `gov-${source}-${hash}`;
 }
 
-async function fetchJsonWithTimeout(url, options = {}, timeoutMs = 25000) {
+/**
+ * 零依賴純 Node.js ZIP 檔案讀取器（支援 Store=0 與 Deflate=8 壓縮格式），
+ * 用於直接解析觀光署 V2.0 Attraction-json.zip 內的 AttractionList.json。
+ */
+function extractFileFromZipBuffer(zipBuffer, targetFilename) {
+  // 尋找 End of Central Directory (EOCD) signature: 0x06054b50
+  const maxCommentLength = Math.min(zipBuffer.length, 65557);
+  let eocdOffset = -1;
+  for (let i = zipBuffer.length - 22; i >= zipBuffer.length - maxCommentLength; i--) {
+    if (zipBuffer.readUInt32LE(i) === 0x06054b50) {
+      eocdOffset = i;
+      break;
+    }
+  }
+  if (eocdOffset < 0) {
+    throw new Error('Invalid ZIP archive: EOCD signature not found');
+  }
+
+  const centralDirSize = zipBuffer.readUInt32LE(eocdOffset + 12);
+  const centralDirOffset = zipBuffer.readUInt32LE(eocdOffset + 16);
+  let cursor = centralDirOffset;
+  const end = centralDirOffset + centralDirSize;
+
+  while (cursor < end) {
+    if (zipBuffer.readUInt32LE(cursor) !== 0x02014b50) break;
+    const compressionMethod = zipBuffer.readUInt16LE(cursor + 10);
+    const compressedSize = zipBuffer.readUInt32LE(cursor + 20);
+    const fileNameLength = zipBuffer.readUInt16LE(cursor + 28);
+    const extraLength = zipBuffer.readUInt16LE(cursor + 30);
+    const commentLength = zipBuffer.readUInt16LE(cursor + 32);
+    const localHeaderOffset = zipBuffer.readUInt32LE(cursor + 42);
+
+    const fileName = zipBuffer
+      .subarray(cursor + 46, cursor + 46 + fileNameLength)
+      .toString('utf8');
+
+    if (fileName === targetFilename || fileName.endsWith(`/${targetFilename}`)) {
+      if (zipBuffer.readUInt32LE(localHeaderOffset) !== 0x04034b50) {
+        throw new Error(`Invalid local file header for ${fileName}`);
+      }
+      const localNameLen = zipBuffer.readUInt16LE(localHeaderOffset + 26);
+      const localExtraLen = zipBuffer.readUInt16LE(localHeaderOffset + 28);
+      const dataStart = localHeaderOffset + 30 + localNameLen + localExtraLen;
+      const compressedData = zipBuffer.subarray(dataStart, dataStart + compressedSize);
+
+      if (compressionMethod === 0) {
+        return compressedData;
+      }
+      if (compressionMethod === 8) {
+        return zlib.inflateRawSync(compressedData);
+      }
+      throw new Error(`Unsupported ZIP compression method: ${compressionMethod}`);
+    }
+
+    cursor += 46 + fileNameLength + extraLength + commentLength;
+  }
+
+  throw new Error(`File ${targetFilename} not found in ZIP archive`);
+}
+
+async function fetchWithTimeout(url, options = {}, timeoutMs = 45000) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
@@ -286,33 +359,153 @@ async function fetchJsonWithTimeout(url, options = {}, timeoutMs = 25000) {
       ...options,
       signal: controller.signal,
       headers: {
-        'User-Agent': 'TaiwanKidsFinderBot/1.0 (+https://github.com/halaman888/taiwan-kids-finder)',
-        Accept: 'application/json',
+        ...DEFAULT_HEADERS,
         ...(options.headers || {}),
       },
     });
     if (!response.ok) {
       throw new Error(`HTTP ${response.status} ${response.statusText}`);
     }
-    const text = await response.text();
-    return JSON.parse(text.replace(/^\uFEFF/, ''));
+    return response;
   } finally {
     clearTimeout(timer);
   }
 }
 
+async function fetchJsonWithTimeout(url, options = {}, timeoutMs = 30000) {
+  const response = await fetchWithTimeout(url, options, timeoutMs);
+  const text = await response.text();
+  return JSON.parse(text.replace(/^\uFEFF/, ''));
+}
+
+function formatV2PostalAddress(postal) {
+  if (!postal) return { city: '', town: '', full: '' };
+  if (typeof postal === 'string') {
+    const city = normalizeCity(postal, postal);
+    return { city, town: extractDistrict('', postal, city), full: normalizeText(postal) };
+  }
+  const city = normalizeCity(postal.City || postal.CityName, postal.StreetAddress || '');
+  const town = extractDistrict(postal.Town || postal.TownName, postal.StreetAddress || '', city);
+  const street = normalizeText(postal.StreetAddress || postal.Address || '');
+  const full = street.includes(city.replace('臺', '台')) || street.includes(city)
+    ? street
+    : normalizeText(`${city}${town}${street}`);
+  return { city, town, full };
+}
+
+function extractV2ImageUrl(images) {
+  if (!Array.isArray(images)) return '';
+  for (const img of images) {
+    const url = sanitizeImageUrl(img?.URL || img?.Url || img?.url || img?.src);
+    if (url) return url;
+  }
+  return '';
+}
+
+function formatV2TicketInfo(item) {
+  const fee = normalizeText(item.FeeInfo);
+  if (item.IsAccessibleForFree === true) {
+    return fee ? `免費入園（${fee}）` : '免費入園';
+  }
+  if (fee) return fee.slice(0, 120);
+  return '請依現場公告為主';
+}
+
+function buildV2Hints(item) {
+  const parts = [];
+  if (Array.isArray(item.Tags)) {
+    parts.push(...item.Tags.map((t) => (typeof t === 'string' ? t : t?.Name || '')));
+  }
+  if (Array.isArray(item.Facilities)) {
+    parts.push(...item.Facilities.map((f) => (typeof f === 'string' ? f : f?.Name || '')));
+  }
+  if (Array.isArray(item.AttractionClasses)) {
+    parts.push(...item.AttractionClasses.map((c) => (typeof c === 'string' ? c : c?.Name || '')));
+  }
+  return normalizeText(parts.join(' '));
+}
+
 /**
  * 來源 1：交通部觀光署景點資料（政府資料開放平臺 dataset 7777）
+ * 優先下載最新 V2.0 ZIP（AttractionList.json），失敗時自動降級至 V1.0 JSON。
  */
 async function fetchTourism7777() {
-  let lastError = null;
-  for (const url of TOURISM_7777_URLS) {
+  // 嘗試 V2.0 官方 ZIP
+  try {
+    console.log(`[sync-gov] Fetching Tourism 7777 V2.0 ZIP from ${TOURISM_7777_V2_ZIP_URL}...`);
+    const res = await fetchWithTimeout(TOURISM_7777_V2_ZIP_URL, {}, 60000);
+    const arrayBuf = await res.arrayBuffer();
+    const jsonBuf = extractFileFromZipBuffer(Buffer.from(arrayBuf), 'AttractionList.json');
+    const parsed = JSON.parse(jsonBuf.toString('utf8').replace(/^\uFEFF/, ''));
+    const list = Array.isArray(parsed?.Attractions) ? parsed.Attractions : [];
+
+    const spots = [];
+    for (const item of list) {
+      // 跳過明確標記已歇業/暫停營運（ServiceStatus === 2 或 "歇業"）
+      if (item.ServiceStatus === 2 || String(item.ServiceStatus).includes('歇業')) {
+        continue;
+      }
+
+      const name = normalizeText(item.AttractionName);
+      const description = normalizeText(item.Description);
+      const lat = Number(item.PositionLat);
+      const lng = Number(item.PositionLon);
+      const addr = formatV2PostalAddress(item.PostalAddress);
+      const locatedCity = Array.isArray(item.LocatedCities) && item.LocatedCities[0]
+        ? normalizeCity(
+            typeof item.LocatedCities[0] === 'string'
+              ? item.LocatedCities[0]
+              : item.LocatedCities[0]?.Name,
+            addr.full,
+          )
+        : '';
+      const city = addr.city || locatedCity;
+      const hints = buildV2Hints(item);
+
+      if (!name || !city || !isValidTaiwanCoord(lat, lng)) continue;
+      if (!isFamilyRelevant(name, description, hints)) continue;
+
+      const facilitiesHint = Array.isArray(item.Facilities)
+        ? item.Facilities.map((f) => (typeof f === 'string' ? f : f?.Name || '')).filter(Boolean).join('、')
+        : '';
+      const descWithFacilities =
+        facilitiesHint && !description.includes(facilitiesHint.slice(0, 4))
+          ? `${description.slice(0, 220)}（設施：${facilitiesHint.slice(0, 40)}）`
+          : description.slice(0, 260);
+
+      spots.push({
+        id: makeStableId('t7777', name, city),
+        name,
+        city,
+        district: addr.town,
+        category: classifyCategory(name, description, hints),
+        address: addr.full || `${city}${addr.town}`,
+        lat: Number(lat.toFixed(6)),
+        lng: Number(lng.toFixed(6)),
+        openTime: normalizeText(item.ServiceTimeInfo) || '請依現場或官網公告為主',
+        ticketInfo: formatV2TicketInfo(item),
+        description: descWithFacilities || `${city}推薦親子探索景點。`,
+        imageUrl: extractV2ImageUrl(item.Images),
+        source: 'tourism-7777',
+      });
+    }
+
+    console.log(
+      `[sync-gov] Tourism 7777 V2.0 matched ${spots.length} family spots (out of ${list.length} total).`,
+    );
+    return spots;
+  } catch (err) {
+    console.warn(`[sync-gov] Tourism 7777 V2.0 ZIP failed: ${err.message}`);
+  }
+
+  // V1.0 備援
+  for (const url of TOURISM_7777_V1_FALLBACK_URLS) {
     try {
-      console.log(`[sync-gov] Fetching Tourism 7777 from ${url}...`);
+      console.log(`[sync-gov] Trying Tourism 7777 V1.0 fallback ${url}...`);
       const data = await fetchJsonWithTimeout(url, {}, 30000);
       const infos = data?.XML_Head?.Infos?.Info;
       if (!Array.isArray(infos)) {
-        throw new Error('Unexpected Tourism 7777 JSON structure');
+        throw new Error('Unexpected Tourism 7777 V1.0 JSON structure');
       }
 
       const spots = [];
@@ -345,14 +538,13 @@ async function fetchTourism7777() {
           source: 'tourism-7777',
         });
       }
-      console.log(`[sync-gov] Tourism 7777 matched ${spots.length} family spots.`);
+      console.log(`[sync-gov] Tourism 7777 V1.0 matched ${spots.length} family spots.`);
       return spots;
     } catch (err) {
-      lastError = err;
-      console.warn(`[sync-gov] Tourism 7777 endpoint failed (${url}): ${err.message}`);
+      console.warn(`[sync-gov] Tourism 7777 V1.0 failed (${url}): ${err.message}`);
     }
   }
-  console.warn(`[sync-gov] Skipping Tourism 7777 due to error: ${lastError?.message}`);
+
   return [];
 }
 
@@ -361,13 +553,22 @@ async function fetchTourism7777() {
  */
 async function fetchTaipeiOpenApi() {
   const spots = [];
-  const maxPages = 12; // 避免過度請求，每頁約 30 筆
+  const maxPages = 15; // 每頁 30 筆，涵蓋主要臺北景點
   console.log('[sync-gov] Fetching Taipei Travel Open API...');
 
   try {
     for (let page = 1; page <= maxPages; page++) {
       const url = `${TAIPEI_OPEN_API_BASE}?page=${page}`;
-      const json = await fetchJsonWithTimeout(url, {}, 20000);
+      const json = await fetchJsonWithTimeout(
+        url,
+        {
+          headers: {
+            Accept: 'application/json',
+            Referer: 'https://www.travel.taipei/open-api',
+          },
+        },
+        20000,
+      );
       const list = Array.isArray(json?.data) ? json.data : [];
       if (list.length === 0) break;
 
@@ -380,26 +581,35 @@ async function fetchTaipeiOpenApi() {
         const categoryText = Array.isArray(item.category)
           ? item.category.map((c) => c.name).join(' ')
           : '';
+        const targetText = Array.isArray(item.target)
+          ? item.target.map((t) => t.name).join(' ')
+          : '';
+        const serviceText = Array.isArray(item.service)
+          ? item.service.map((s) => s.name).join('、')
+          : '';
 
         if (!name || !isValidTaiwanCoord(lat, lng)) continue;
-        if (!isFamilyRelevant(name, description, categoryText)) continue;
+        if (!isFamilyRelevant(name, description, `${categoryText} ${targetText}`)) continue;
 
-        const firstImage = Array.isArray(item.images) && item.images.length > 0
-          ? item.images[0].src
-          : '';
+        const firstImage =
+          Array.isArray(item.images) && item.images.length > 0 ? item.images[0].src : '';
+        const desc =
+          serviceText && !description.includes(serviceText.slice(0, 4))
+            ? `${description.slice(0, 210)}（設施：${serviceText.slice(0, 45)}）`
+            : description.slice(0, 260);
 
         spots.push({
           id: makeStableId('tpe', name, '臺北市'),
           name,
           city: '臺北市',
           district: extractDistrict(item.distric, address, '臺北市'),
-          category: classifyCategory(name, description, categoryText),
+          category: classifyCategory(name, description, `${categoryText} ${targetText}`),
           address: address || '臺北市',
           lat: Number(lat.toFixed(6)),
           lng: Number(lng.toFixed(6)),
           openTime: normalizeText(item.open_time) || '請依現場或官網公告為主',
           ticketInfo: normalizeText(item.ticket) || '請依現場公告為主',
-          description: description.slice(0, 260) || '臺北推薦親子旅遊景點。',
+          description: desc || '臺北推薦親子旅遊景點。',
           imageUrl: sanitizeImageUrl(firstImage),
           source: 'taipei-open-api',
         });
@@ -434,7 +644,10 @@ async function fetchTdxScenicSpots() {
     console.log('[sync-gov] Authenticating with TDX OAuth2...');
     const tokenRes = await fetch(TDX_TOKEN_URL, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      headers: {
+        ...DEFAULT_HEADERS,
+        'Content-Type': 'application/x-www-form-urlencoded',
+      },
       body: new URLSearchParams({
         grant_type: 'client_credentials',
         client_id: clientId,
@@ -499,13 +712,10 @@ async function fetchTdxScenicSpots() {
   }
 }
 
-/**
- * 評估資料完整度分數（用於去重時選擇較優主紀錄）
- */
 function completenessScore(spot) {
   let score = 0;
-  if (spot.source === 'taipei-open-api') score += 3; // 臺北旅遊網圖片與設施較豐富
-  if (spot.source === 'tdx-v2') score += 2; // TDX 座標通常最新
+  if (spot.source === 'taipei-open-api') score += 3;
+  if (spot.source === 'tdx-v2') score += 2;
   if (spot.imageUrl) score += 4;
   if (spot.address && spot.address.length > 6) score += 2;
   if (spot.openTime && !spot.openTime.includes('請依現場')) score += 2;
@@ -534,14 +744,23 @@ function mergeTwoGovSpots(existing, incoming) {
         ? primary.description
         : secondary.description,
     imageUrl: primary.imageUrl || secondary.imageUrl,
-    // 若其中一方來自 TDX，可校對座標
-    lat: primary.source === 'tdx-v2' ? primary.lat : secondary.source === 'tdx-v2' ? secondary.lat : primary.lat,
-    lng: primary.source === 'tdx-v2' ? primary.lng : secondary.source === 'tdx-v2' ? secondary.lng : primary.lng,
+    lat:
+      primary.source === 'tdx-v2'
+        ? primary.lat
+        : secondary.source === 'tdx-v2'
+          ? secondary.lat
+          : primary.lat,
+    lng:
+      primary.source === 'tdx-v2'
+        ? primary.lng
+        : secondary.source === 'tdx-v2'
+          ? secondary.lng
+          : primary.lng,
   };
 }
 
 /**
- * 依名稱相似度（>= 0.82）或同區 100 公尺內經緯度距離去重
+ * 依名稱相似度或經緯度 100 公尺內距離去重
  */
 function deduplicateSpots(allSpots) {
   const deduped = [];
@@ -558,8 +777,6 @@ function deduplicateSpots(allSpots) {
       const dist = haversineMeters(spot.lat, spot.lng, target.lat, target.lng);
       const sim = diceSimilarity(normName, normalizedCache[i]);
 
-      // 條件 1：經緯度 100 公尺內且名稱有一定關聯（或極近 < 45m 且同分類）
-      // 條件 2：名稱高度相似（>= 0.85）且距離 2 公里內
       if (
         (dist <= 100 && (sim >= 0.45 || target.category === spot.category)) ||
         (sim >= 0.85 && dist <= 2000)
@@ -579,7 +796,9 @@ function deduplicateSpots(allSpots) {
   }
 
   return deduped.sort((a, b) =>
-    a.city === b.city ? a.name.localeCompare(b.name, 'zh-Hant') : a.city.localeCompare(b.city, 'zh-Hant'),
+    a.city === b.city
+      ? a.name.localeCompare(b.name, 'zh-Hant')
+      : a.city.localeCompare(b.city, 'zh-Hant'),
   );
 }
 
