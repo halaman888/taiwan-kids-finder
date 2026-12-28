@@ -1,9 +1,11 @@
 import {
+  ArrowRight,
   Building2,
   Calendar,
   CalendarDays,
   ChevronDown,
   Clock,
+  Compass,
   ExternalLink,
   MapPin,
   Navigation,
@@ -26,6 +28,7 @@ interface EventsExplorerProps {
   query: string;
   city: string;
   onCityChange: (city: string) => void;
+  onSelectSpot: (spotId: string) => void;
 }
 
 type DatePreset =
@@ -107,7 +110,15 @@ function getCategoryBadgeClass(category: EventCategory): string {
   }
 }
 
-function EventCard({ event, selectedDate }: { event: FamilyEvent; selectedDate: string | null }) {
+function EventCard({
+  event,
+  selectedDate,
+  onSelectSpot,
+}: {
+  event: FamilyEvent;
+  selectedDate: string | null;
+  onSelectSpot: (spotId: string) => void;
+}) {
   const [imgHidden, setImgHidden] = useState(false);
 
   const mapsUrl = buildGoogleMapsUrl({
@@ -174,6 +185,36 @@ function EventCard({ event, selectedDate }: { event: FamilyEvent; selectedDate: 
           {event.title}
         </h3>
 
+        {/* Linked Spot Banner (Venue exact link or 500m nearby spot) */}
+        {event.linkedSpotId && event.linkedSpotName && (
+          <button
+            type="button"
+            onClick={() => onSelectSpot(event.linkedSpotId!)}
+            className={`mt-2.5 flex w-full items-center justify-between gap-2 rounded-xl border px-3 py-2 text-left text-xs font-semibold transition ${
+              event.linkedSpotRelation === 'venue'
+                ? 'border-[#2C6E58]/35 bg-emerald-50/75 text-[#1F5241] hover:bg-emerald-100/75 dark:border-emerald-800/70 dark:bg-emerald-950/45 dark:text-emerald-200'
+                : 'border-[#E7DEC9] bg-[#FAF7F2] text-stone-700 hover:border-[#E86A33] hover:text-[#E86A33] dark:border-stone-700 dark:bg-stone-900 dark:text-stone-200'
+            }`}
+          >
+            <span className="flex min-w-0 items-center gap-1.5">
+              {event.linkedSpotRelation === 'venue' ? (
+                <MapPin className="h-3.5 w-3.5 shrink-0 text-[#2C6E58] dark:text-emerald-400" />
+              ) : (
+                <Compass className="h-3.5 w-3.5 shrink-0 text-[#E86A33]" />
+              )}
+              <span className="truncate">
+                {event.linkedSpotRelation === 'venue'
+                  ? `舉辦場館：${event.linkedSpotName}`
+                  : `順遊附近：${event.linkedSpotName}${event.linkedSpotDistanceM ? ` (${event.linkedSpotDistanceM}m)` : ''}`}
+              </span>
+            </span>
+            <span className="inline-flex shrink-0 items-center gap-0.5 text-[11px] opacity-85">
+              看景點
+              <ArrowRight className="h-3 w-3" />
+            </span>
+          </button>
+        )}
+
         {/* Venue + Time + Price */}
         <div className="mt-2.5 space-y-1 text-xs text-stone-600 dark:text-stone-300">
           <p className="flex items-start gap-1.5">
@@ -239,6 +280,7 @@ export function EventsExplorer({
   query,
   city,
   onCityChange,
+  onSelectSpot,
 }: EventsExplorerProps) {
   const todayIso = useMemo(() => getTaipeiTodayIso(), []);
   const tomorrowIso = useMemo(() => addDaysIso(todayIso, 1), [todayIso]);
@@ -596,6 +638,7 @@ export function EventsExplorer({
                 key={event.id}
                 event={event}
                 selectedDate={activeDateForMatch}
+                onSelectSpot={onSelectSpot}
               />
             ))}
           </div>

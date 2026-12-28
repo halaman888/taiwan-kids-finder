@@ -26,6 +26,7 @@ const INITIAL_FILTERS: FilterState = {
   category: '全部',
   onlyRating4Plus: false,
   onlyEndorsed: false,
+  onlyWithEvents: false,
   onlyBookmarked: false,
   quickTags: [],
   ageGroups: [],
@@ -170,6 +171,7 @@ export function App() {
             onCityChange={(city) =>
               setFilters((prev) => ({ ...prev, city, district: '全部' }))
             }
+            onSelectSpot={(spotId) => setSelectedSpotId(spotId)}
           />
         ) : (
           <>
@@ -282,6 +284,12 @@ export function App() {
         onRefreshGoogle={handleDetailRefreshGoogle}
         onDismissGoogleError={clearSpotError}
         onToggleBookmark={toggleBookmark}
+        onBrowseCityEvents={(targetCity) => {
+          setSelectedSpotId(null);
+          setFilters((prev) => ({ ...prev, city: targetCity, district: '全部' }));
+          setViewMode('events');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }}
         onClose={() => setSelectedSpotId(null)}
       />
 

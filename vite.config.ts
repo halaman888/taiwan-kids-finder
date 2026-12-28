@@ -3,16 +3,15 @@ import path from 'node:path';
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
-import { buildMergedCatalog, buildMergedEventsCatalog } from './scripts/merge-catalog.mjs';
+import { buildAllCatalogs } from './scripts/merge-catalog.mjs';
 import { buildMoodContext } from './functions/moodContext.js';
 
 function loadCatalogs() {
-  const spots = buildMergedCatalog({ writeToDisk: false, quiet: true });
-  const events = buildMergedEventsCatalog({ writeToDisk: false, quiet: true });
+  const { spots, events } = buildAllCatalogs({ writeToDisk: false, quiet: true });
   return {
-    spotsJson: JSON.stringify(spots.payload),
+    spotsJson: spots.json,
     spotsVersion: spots.version,
-    eventsJson: JSON.stringify(events.payload),
+    eventsJson: events.json,
     eventsVersion: events.version,
   };
 }

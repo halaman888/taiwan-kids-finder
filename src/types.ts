@@ -33,6 +33,19 @@ export interface Spot {
   tags: string[];
   recommendationScore: number;
   liveGoogle?: LiveGooglePlace;
+  upcomingEvents?: SpotEventSummary[];
+}
+
+export interface SpotEventSummary {
+  id: string;
+  title: string;
+  category: EventCategory;
+  startDate: string;
+  endDate: string;
+  isFree: boolean;
+  priceInfo: string;
+  timeText: string;
+  eventUrl: string;
 }
 
 export interface LiveGoogleReview {
@@ -71,6 +84,7 @@ export interface CatalogPayload {
     govOnlyCount: number;
     endorsedCount: number;
     highRatedCount: number;
+    withEventsCount?: number;
   };
   spots: Spot[];
 }
@@ -107,6 +121,10 @@ export interface FamilyEvent {
   eventUrl: string;
   source: string;
   isCurated?: boolean;
+  linkedSpotId?: string;
+  linkedSpotName?: string;
+  linkedSpotRelation?: 'venue' | 'nearby';
+  linkedSpotDistanceM?: number;
 }
 
 export interface EventsCatalogPayload {
@@ -127,6 +145,7 @@ export interface FilterState {
   category: '全部' | SpotCategory;
   onlyRating4Plus: boolean;
   onlyEndorsed: boolean;
+  onlyWithEvents: boolean;
   onlyBookmarked: boolean;
   quickTags: QuickTagKey[];
   ageGroups: AgeFilterKey[];

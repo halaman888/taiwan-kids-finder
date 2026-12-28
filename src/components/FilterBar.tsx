@@ -2,6 +2,7 @@ import {
   ArrowDownWideNarrow,
   Award,
   Baby,
+  CalendarDays,
   Car,
   ChevronDown,
   CloudRain,
@@ -77,6 +78,7 @@ export function FilterBar({
   const activeAdvancedCount =
     (filters.onlyRating4Plus ? 1 : 0) +
     (filters.onlyEndorsed ? 1 : 0) +
+    (filters.onlyWithEvents ? 1 : 0) +
     filters.quickTags.length +
     filters.ageGroups.length;
 
@@ -338,6 +340,35 @@ export function FilterBar({
               <span
                 className={`h-3 w-3 rounded-full bg-white transition-transform ${
                   filters.onlyEndorsed ? 'translate-x-3' : 'translate-x-0'
+                }`}
+              />
+            </span>
+          </button>
+
+          <button
+            id="toggle-with-events-only"
+            type="button"
+            role="switch"
+            aria-checked={filters.onlyWithEvents}
+            onClick={() =>
+              onChange((prev) => ({ ...prev, onlyWithEvents: !prev.onlyWithEvents }))
+            }
+            className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold transition ${
+              filters.onlyWithEvents
+                ? 'border-[#E86A33] bg-orange-50 text-[#C24F1D] dark:border-orange-500/70 dark:bg-orange-950/60 dark:text-orange-200'
+                : 'border-[#DFD5C0] bg-white text-stone-700 hover:border-[#E86A33] dark:border-stone-700 dark:bg-stone-900 dark:text-stone-300'
+            }`}
+          >
+            <CalendarDays className="h-3.5 w-3.5 text-[#E86A33]" />
+            <span>近期有活動</span>
+            <span
+              className={`ml-0.5 inline-flex h-4 w-7 items-center rounded-full p-0.5 transition ${
+                filters.onlyWithEvents ? 'bg-[#E86A33]' : 'bg-stone-300 dark:bg-stone-700'
+              }`}
+            >
+              <span
+                className={`h-3 w-3 rounded-full bg-white transition-transform ${
+                  filters.onlyWithEvents ? 'translate-x-3' : 'translate-x-0'
                 }`}
               />
             </span>

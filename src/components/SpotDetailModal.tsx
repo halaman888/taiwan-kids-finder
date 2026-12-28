@@ -1,7 +1,9 @@
 import {
   AlertCircle,
+  ArrowRight,
   Baby,
   Bookmark,
+  CalendarDays,
   Car,
   Check,
   ChevronDown,
@@ -40,6 +42,7 @@ interface SpotDetailModalProps {
   onRefreshGoogle: (spot: SpotWithDistance, forceRefresh?: boolean) => void;
   onDismissGoogleError: (spotId: string) => void;
   onToggleBookmark: (spotId: string) => void;
+  onBrowseCityEvents: (city: string) => void;
   onClose: () => void;
 }
 
@@ -61,6 +64,12 @@ function formatSourceLabel(source: string): string {
   return '交通部觀光署 Open Data（Dataset 7777）';
 }
 
+function formatShortIso(iso: string): string {
+  if (!iso || iso.length < 10) return iso;
+  const [, m, d] = iso.split('-');
+  return `${Number(m)}/${Number(d)}`;
+}
+
 export function SpotDetailModal({
   spot,
   isBookmarked,
@@ -69,6 +78,7 @@ export function SpotDetailModal({
   onRefreshGoogle,
   onDismissGoogleError,
   onToggleBookmark,
+  onBrowseCityEvents,
   onClose,
 }: SpotDetailModalProps) {
   const [imgFailed, setImgFailed] = useState(false);
@@ -343,6 +353,83 @@ export function SpotDetailModal({
               {spot.description}
             </p>
           </div>
+
+          {/* Venue Upcoming Family Events & Exhibitions */}
+          {spot.upcomingEvents && spot.upcomingEvents.length > 0 ? (
+            <div className="rounded-2xl border border-orange-200/80 bg-orange-50/55 p-4 dark:border-orange-900/50 dark:bg-orange-950/25">
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="flex items-center gap-1.5 text-xs font-bold tracking-wider text-[#C24F1D] dark:text-orange-300">
+                  <CalendarDays className="h-3.5 w-3.5" />
+                  <span>本場館近期親子活動與展覽（{spot.upcomingEvents.length} 檔）</span>
+                </h3>
+                <button
+                  type="button"
+                  onClick={() => onBrowseCityEvents(spot.city)}
+                  className="inline-flex items-center gap-0.5 text-[11px] font-semibold text-[#E86A33] hover:underline"
+                >
+                  <span>看{spot.city}全部活動</span>
+                  <ArrowRight className="h-3 w-3" />
+                </button>
+              </div>
+              <ul className="mt-2.5 space-y-2">
+                {spot.upcomingEvents.map((evt) => {
+                  const dateSpan =
+                    evt.startDate === evt.endDate
+                      ? formatShortIso(evt.startDate)
+                      : `${formatShortIso(evt.startDate)}–${formatShortIso(evt.endDate)}`;
+                  return (
+                    <li
+                      key={evt.id}
+                      className="rounded-xl border border-[#E7DEC9] bg-white p-3 dark:border-stone-800 dark:bg-[#23211D]"
+                    >
+                      <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+                        <span className="rounded-full bg-[#F3EDE2] px-2 py-0.5 font-bold text-[#E86A33] dark:bg-stone-800">
+                          {dateSpan}
+                        </span>
+                        <span className="rounded-full bg-stone-100 px-2 py-0.5 font-semibold text-stone-700 dark:bg-stone-800 dark:text-stone-300">
+                          {evt.category}
+                        </span>
+                        {evt.isFree && (
+                          <span className="rounded-full bg-emerald-50 px-2 py-0.5 font-bold text-[#215443] dark:bg-emerald-950/60 dark:text-emerald-300">
+                            免費參加
+                          </span>
+                        )}
+                      </div>
+                      <p className="mt-1.5 text-sm font-bold text-stone-900 dark:text-stone-100">
+                        {evt.title}
+                      </p>
+                      <div className="mt-1 flex flex-wrap items-center justify-between gap-2 text-xs text-stone-500 dark:text-stone-400">
+                        <span className="truncate">{evt.priceInfo}</span>
+                        {evt.eventUrl && (
+                          <a
+                            href={evt.eventUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex shrink-0 items-center gap-1 font-semibold text-[#2C6E58] hover:underline dark:text-emerald-300"
+                          >
+                            <span>活動官網</span>
+                            <ExternalLink className="h-3 w-3" />
+                          </a>
+                        )}
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          ) : (
+            <button
+              type="button"
+              onClick={() => onBrowseCityEvents(spot.city)}
+              className="flex w-full items-center justify-between gap-2 rounded-2xl border border-[#E7DEC9] bg-white px-4 py-2.5 text-xs font-semibold text-stone-700 transition hover:border-[#E86A33] hover:text-[#E86A33] dark:border-stone-800 dark:bg-[#23211D] dark:text-stone-300"
+            >
+              <span className="inline-flex items-center gap-1.5">
+                <CalendarDays className="h-3.5 w-3.5 text-[#E86A33]" />
+                <span>想順遊？看看 {spot.city} 近期有哪些親子活動與展覽</span>
+              </span>
+              <ArrowRight className="h-3.5 w-3.5 shrink-0" />
+            </button>
+          )}
 
           {/* Practical Info Grid */}
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">

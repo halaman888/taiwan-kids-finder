@@ -1,5 +1,6 @@
 import {
   Bookmark,
+  CalendarDays,
   ExternalLink,
   Loader2,
   MapPin,
@@ -36,6 +37,7 @@ export function SpotCard({
   const categoryStyle = CATEGORY_STYLE[spot.category];
   const primaryEndorsement = spot.endorsements[0];
   const extraEndorsements = Math.max(0, spot.endorsements.length - 1);
+  const upcomingCount = spot.upcomingEvents?.length ?? 0;
   const displayTags = spot.tags
     .filter((tag) => !tag.startsWith('適合'))
     .slice(0, 4);
@@ -112,7 +114,7 @@ export function SpotCard({
 
       {/* Card Body */}
       <div className="flex flex-1 flex-col p-4 sm:p-5">
-        {/* Category + Credibility Badges */}
+        {/* Category + Credibility + Upcoming Events Badges */}
         <div className="flex flex-wrap items-center gap-1.5">
           <span
             className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${categoryStyle.softBg} ${categoryStyle.darkSoftBg} ${categoryStyle.text} ${categoryStyle.darkText}`}
@@ -126,6 +128,17 @@ export function SpotCard({
               <span>{primaryEndorsement.media}推薦</span>
               {extraEndorsements > 0 && <span>+{extraEndorsements}</span>}
             </span>
+          )}
+
+          {upcomingCount > 0 && (
+            <button
+              type="button"
+              onClick={() => onSelect(spot)}
+              className="inline-flex items-center gap-1 rounded-full bg-orange-50 px-2.5 py-0.5 text-[11px] font-bold text-[#C24F1D] transition hover:bg-orange-100 dark:bg-orange-950/60 dark:text-orange-300"
+            >
+              <CalendarDays className="h-3 w-3 shrink-0" />
+              <span>近期 {upcomingCount} 檔活動</span>
+            </button>
           )}
         </div>
 

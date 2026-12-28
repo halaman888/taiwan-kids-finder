@@ -56,6 +56,10 @@ export function filterAndSortSpots(
       continue;
     }
 
+    if (filters.onlyWithEvents && (!spot.upcomingEvents || spot.upcomingEvents.length === 0)) {
+      continue;
+    }
+
     // 爸媽痛點快篩標籤：需同時符合所選條件（AND）
     if (filters.quickTags.length > 0) {
       const satisfiesAllQuickTags = filters.quickTags.every((tagKey) => {
