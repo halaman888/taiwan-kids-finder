@@ -28,7 +28,16 @@ interface EventsExplorerProps {
   onCityChange: (city: string) => void;
 }
 
-type DatePreset = 'today' | 'tomorrow' | 'saturday' | 'sunday' | 'next7' | 'custom';
+type DatePreset =
+  | 'today'
+  | 'tomorrow'
+  | 'saturday'
+  | 'sunday'
+  | 'next7'
+  | 'next30'
+  | 'next90'
+  | 'next180'
+  | 'custom';
 
 const REGION_GROUPS = TAIWAN_REGIONS.filter((r) => r.key !== '全部');
 const WEEKDAY_NAMES = ['週日', '週一', '週二', '週三', '週四', '週五', '週六'];
@@ -236,6 +245,9 @@ export function EventsExplorer({
   const saturdayIso = useMemo(() => getUpcomingWeekdayIso(todayIso, 6), [todayIso]);
   const sundayIso = useMemo(() => getUpcomingWeekdayIso(todayIso, 0), [todayIso]);
   const next7EndIso = useMemo(() => addDaysIso(todayIso, 6), [todayIso]);
+  const next30EndIso = useMemo(() => addDaysIso(todayIso, 29), [todayIso]);
+  const next90EndIso = useMemo(() => addDaysIso(todayIso, 89), [todayIso]);
+  const next180EndIso = useMemo(() => addDaysIso(todayIso, 179), [todayIso]);
 
   const [preset, setPreset] = useState<DatePreset>('today');
   const [selectedDate, setSelectedDate] = useState<string>(todayIso);
@@ -245,7 +257,9 @@ export function EventsExplorer({
 
   const allEvents = catalog?.events ?? [];
 
-  const activeDateForMatch = preset === 'next7' ? null : selectedDate;
+  const isRangePreset =
+    preset === 'next7' || preset === 'next30' || preset === 'next90' || preset === 'next180';
+  const activeDateForMatch = isRangePreset ? null : selectedDate;
 
   // Compute city counts for the selected date / range so dropdown shows live numbers!
   const dateFilteredEvents = useMemo(() => {
@@ -253,9 +267,27 @@ export function EventsExplorer({
       if (preset === 'next7') {
         return eventOccursInRange(evt, todayIso, next7EndIso);
       }
+      if (preset === 'next30') {
+        return eventOccursInRange(evt, todayIso, next30EndIso);
+      }
+      if (preset === 'next90') {
+        return eventOccursInRange(evt, todayIso, next90EndIso);
+      }
+      if (preset === 'next180') {
+        return eventOccursInRange(evt, todayIso, next180EndIso);
+      }
       return eventOccursOnDate(evt, selectedDate);
     });
-  }, [allEvents, preset, selectedDate, todayIso, next7EndIso]);
+  }, [
+    allEvents,
+    preset,
+    selectedDate,
+    todayIso,
+    next7EndIso,
+    next30EndIso,
+    next90EndIso,
+    next180EndIso,
+  ]);
 
   const cityCounts = useMemo(() => {
     const map = new Map<string, number>();
@@ -313,6 +345,17 @@ export function EventsExplorer({
     else setPreset('custom');
   };
 
+  const rangeTitleLabel =
+    preset === 'next7'
+      ? `未來 7 天（${formatShortDate(todayIso)}–${formatShortDate(next7EndIso)}）`
+      : preset === 'next30'
+        ? `近 1 個月（${formatShortDate(todayIso)}–${formatShortDate(next30EndIso)}）`
+        : preset === 'next90'
+          ? `近 1 季（${formatShortDate(todayIso)}–${formatShortDate(next90EndIso)}）`
+          : preset === 'next180'
+            ? `近半年（${formatShortDate(todayIso)}–${formatShortDate(next180EndIso)}）`
+            : formatFriendlyDateWithWeekday(selectedDate);
+
   const visibleEvents = filteredEvents.slice(0, visibleCount);
   const remaining = filteredEvents.length - visibleEvents.length;
 
@@ -333,6 +376,9 @@ export function EventsExplorer({
                 ['saturday', `週六 ${formatShortDate(saturdayIso)}`],
                 ['sunday', `週日 ${formatShortDate(sundayIso)}`],
                 ['next7', '近 7 天'],
+                ['next30', '近 1 個月'],
+                ['next90', '近 1 季'],
+                ['next180', '近半年'],
               ] as Array<[DatePreset, string]>
             ).map(([key, label]) => {
               const active = preset === key;
@@ -436,11 +482,7 @@ export function EventsExplorer({
         {/* Status Bar */}
         <div className="mt-2.5 flex items-center justify-between gap-2 border-t border-[#EFE8DA] pt-2 text-xs text-stone-600 dark:border-stone-800 dark:text-stone-400">
           <p className="truncate">
-            <strong className="font-bold text-[#E86A33]">
-              {preset === 'next7'
-                ? `未來 7 天（${formatShortDate(todayIso)}–${formatShortDate(next7EndIso)}）`
-                : formatFriendlyDateWithWeekday(selectedDate)}
-            </strong>
+            <strong className="font-bold text-[#E86A33]">{rangeTitleLabel}</strong>
             {city !== '全部' ? ` · ${city}` : ''} 共{' '}
             <strong className="font-bold text-stone-900 dark:text-stone-100">
               {filteredEvents.length}
