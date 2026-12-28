@@ -3,31 +3,32 @@ import path from 'node:path';
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
-import { buildMergedCatalog } from './scripts/merge-catalog.mjs';
+import { buildMergedCatalog, buildMergedEventsCatalog } from './scripts/merge-catalog.mjs';
 import { buildMoodContext } from './functions/moodContext.js';
 
-function loadCatalog() {
-  const { payload, version } = buildMergedCatalog({
-    writeToDisk: false,
-    quiet: true,
-  });
+function loadCatalogs() {
+  const spots = buildMergedCatalog({ writeToDisk: false, quiet: true });
+  const events = buildMergedEventsCatalog({ writeToDisk: false, quiet: true });
   return {
-    json: JSON.stringify(payload),
-    version,
+    spotsJson: JSON.stringify(spots.payload),
+    spotsVersion: spots.version,
+    eventsJson: JSON.stringify(events.payload),
+    eventsVersion: events.version,
   };
 }
 
 function staticKidsCatalogPlugin(): Plugin {
-  let cached = loadCatalog();
+  let cached = loadCatalogs();
   const dataDir = path.resolve(process.cwd(), 'data');
 
   return {
     name: 'static-kids-catalog',
     configureServer(server) {
-      // Rebuild in-memory catalog whenever data/*.json changes during dev
       const watchedFiles = [
         path.join(dataDir, 'spots-curated.json'),
         path.join(dataDir, 'spots-gov.json'),
+        path.join(dataDir, 'events-curated.json'),
+        path.join(dataDir, 'events-gov.json'),
       ];
       for (const file of watchedFiles) {
         if (fs.existsSync(file)) {
@@ -37,23 +38,30 @@ function staticKidsCatalogPlugin(): Plugin {
       server.watcher.on('change', (changedPath) => {
         if (changedPath.startsWith(dataDir) && changedPath.endsWith('.json')) {
           try {
-            cached = loadCatalog();
+            cached = loadCatalogs();
           } catch (err) {
-            console.error('[static-kids-catalog] Failed to reload catalog:', err);
+            console.error('[static-kids-catalog] Failed to reload catalogs:', err);
           }
         }
       });
 
       server.middlewares.use(async (req, res, next) => {
-        if (req.url && req.url.split('?')[0] === '/data/spots.json') {
+        const cleanPath = req.url ? req.url.split('?')[0] : '';
+        if (cleanPath === '/data/spots.json') {
           res.setHeader('Content-Type', 'application/json; charset=utf-8');
           res.setHeader('Cache-Control', 'no-cache');
-          res.end(cached.json);
+          res.end(cached.spotsJson);
           return;
         }
-        if (req.url && req.url.split('?')[0] === '/api/mood-context') {
+        if (cleanPath === '/data/events.json') {
+          res.setHeader('Content-Type', 'application/json; charset=utf-8');
+          res.setHeader('Cache-Control', 'no-cache');
+          res.end(cached.eventsJson);
+          return;
+        }
+        if (cleanPath === '/api/mood-context') {
           try {
-            const url = new URL(req.url, 'http://localhost');
+            const url = new URL(req.url!, 'http://localhost');
             const city = url.searchParams.get('city') || '臺北市';
             const payload = await buildMoodContext(city);
             res.setHeader('Content-Type', 'application/json; charset=utf-8');
@@ -69,22 +77,28 @@ function staticKidsCatalogPlugin(): Plugin {
       });
     },
     generateBundle() {
-      cached = loadCatalog();
+      cached = loadCatalogs();
       this.emitFile({
         type: 'asset',
         fileName: 'data/spots.json',
-        source: cached.json,
+        source: cached.spotsJson,
+      });
+      this.emitFile({
+        type: 'asset',
+        fileName: 'data/events.json',
+        source: cached.eventsJson,
       });
     },
   };
 }
 
-const initialCatalog = loadCatalog();
+const initialCatalogs = loadCatalogs();
 
 export default defineConfig({
   plugins: [react(), tailwindcss(), staticKidsCatalogPlugin()],
   define: {
-    __CATALOG_VERSION__: JSON.stringify(initialCatalog.version),
+    __CATALOG_VERSION__: JSON.stringify(initialCatalogs.spotsVersion),
+    __EVENTS_VERSION__: JSON.stringify(initialCatalogs.eventsVersion),
   },
   server: {
     port: 5173,

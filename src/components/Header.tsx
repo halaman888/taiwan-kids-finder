@@ -1,5 +1,6 @@
 import {
   Bookmark,
+  CalendarDays,
   Compass,
   LayoutGrid,
   Map as MapIcon,
@@ -76,8 +77,12 @@ export function Header({
                 type="search"
                 value={query}
                 onChange={(e) => onQueryChange(e.target.value)}
-                placeholder="搜尋景點、縣市、行政區或關鍵字..."
-                aria-label="搜尋台灣親子景點"
+                placeholder={
+                  viewMode === 'events'
+                    ? '搜尋親子活動、展覽、場館或關鍵字...'
+                    : '搜尋景點、縣市、行政區或關鍵字...'
+                }
+                aria-label="搜尋台灣親子景點與活動"
                 className="w-full rounded-full border border-[#DFD5C0] bg-white py-2 pl-9.5 pr-9 text-sm text-stone-800 placeholder:text-stone-400 shadow-2xs transition focus:border-[#E86A33] focus:outline-none focus:ring-2 focus:ring-[#E86A33]/20 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-100 dark:placeholder:text-stone-500"
               />
               {query && (
@@ -95,7 +100,7 @@ export function Header({
 
           {/* Right Action Controls (always on same row as Brand!) */}
           <div className="order-2 flex items-center gap-1.5 sm:gap-2 md:order-3">
-            {/* Dual View Switcher */}
+            {/* 3-Way Mode Switcher: 景點 | 地圖 | 活動 */}
             <div
               role="group"
               aria-label="切換視圖模式"
@@ -105,20 +110,20 @@ export function Header({
                 id="view-mode-list"
                 type="button"
                 onClick={() => onViewModeChange('list')}
-                className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold transition sm:px-3 sm:py-1.5 ${
+                className={`inline-flex items-center gap-1 rounded-full px-2 py-1 text-xs font-semibold transition sm:px-3 sm:py-1.5 ${
                   viewMode === 'list'
                     ? 'bg-white text-stone-900 shadow-2xs dark:bg-stone-800 dark:text-stone-100'
                     : 'text-stone-600 hover:text-stone-900 dark:text-stone-400 dark:hover:text-stone-200'
                 }`}
               >
                 <LayoutGrid className="h-3.5 w-3.5" />
-                <span>列表</span>
+                <span>景點</span>
               </button>
               <button
                 id="view-mode-map"
                 type="button"
                 onClick={() => onViewModeChange('map')}
-                className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold transition sm:px-3 sm:py-1.5 ${
+                className={`inline-flex items-center gap-1 rounded-full px-2 py-1 text-xs font-semibold transition sm:px-3 sm:py-1.5 ${
                   viewMode === 'map'
                     ? 'bg-[#2C6E58] text-white shadow-2xs'
                     : 'text-stone-600 hover:text-stone-900 dark:text-stone-400 dark:hover:text-stone-200'
@@ -126,6 +131,19 @@ export function Header({
               >
                 <MapIcon className="h-3.5 w-3.5" />
                 <span>地圖</span>
+              </button>
+              <button
+                id="view-mode-events"
+                type="button"
+                onClick={() => onViewModeChange('events')}
+                className={`inline-flex items-center gap-1 rounded-full px-2 py-1 text-xs font-semibold transition sm:px-3 sm:py-1.5 ${
+                  viewMode === 'events'
+                    ? 'bg-[#E86A33] text-white shadow-2xs'
+                    : 'text-stone-600 hover:text-stone-900 dark:text-stone-400 dark:hover:text-stone-200'
+                }`}
+              >
+                <CalendarDays className="h-3.5 w-3.5" />
+                <span>活動</span>
               </button>
             </div>
 

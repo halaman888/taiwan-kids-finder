@@ -1,5 +1,6 @@
 import { PlusCircle, ShieldCheck } from 'lucide-react';
 import { useMemo, useState } from 'react';
+import { EventsExplorer } from './components/EventsExplorer';
 import { FilterBar } from './components/FilterBar';
 import { Header } from './components/Header';
 import { KidsRouletteModal } from './components/KidsRouletteModal';
@@ -8,6 +9,7 @@ import { SpotDetailModal } from './components/SpotDetailModal';
 import { SpotGrid } from './components/SpotGrid';
 import { SpotMap } from './components/SpotMap';
 import { useBookmarks } from './hooks/useBookmarks';
+import { useEventsCatalog } from './hooks/useEventsCatalog';
 import { useGeolocation } from './hooks/useGeolocation';
 import { useLiveGooglePlaces } from './hooks/useLiveGooglePlaces';
 import { useSpotsCatalog } from './hooks/useSpotsCatalog';
@@ -43,6 +45,12 @@ export function App() {
   const [selectedSpotId, setSelectedSpotId] = useState<string | null>(null);
   const [pocketDrawerOpen, setPocketDrawerOpen] = useState(false);
   const [rouletteOpen, setRouletteOpen] = useState(false);
+
+  const {
+    catalog: eventsCatalog,
+    loading: eventsLoading,
+    error: eventsError,
+  } = useEventsCatalog(viewMode === 'events');
 
   const allSpots = useMemo(() => {
     const base = catalog?.spots ?? [];
@@ -152,62 +160,77 @@ export function App() {
       />
 
       <main className="mx-auto w-full max-w-7xl flex-1 px-3.5 pb-14 pt-3 sm:px-6 sm:pt-5">
-        {/* Compact Smart Filter Bar */}
-        <FilterBar
-          filters={filters}
-          onChange={setFilters}
-          onReset={handleResetFilters}
-          cityCounts={cityCounts}
-          districtCounts={districtCounts}
-          resultCount={filteredSpots.length}
-          totalCount={allSpots.length}
-          geoStatus={geoStatus}
-          geoMessage={geoMessage}
-          onRequestLocation={handleRequestLocation}
-          onOpenRoulette={() => setRouletteOpen(true)}
-        />
+        {viewMode === 'events' ? (
+          <EventsExplorer
+            catalog={eventsCatalog}
+            loading={eventsLoading}
+            error={eventsError}
+            query={filters.query}
+            city={filters.city}
+            onCityChange={(city) =>
+              setFilters((prev) => ({ ...prev, city, district: '全部' }))
+            }
+          />
+        ) : (
+          <>
+            {/* Compact Smart Filter Bar */}
+            <FilterBar
+              filters={filters}
+              onChange={setFilters}
+              onReset={handleResetFilters}
+              cityCounts={cityCounts}
+              districtCounts={districtCounts}
+              resultCount={filteredSpots.length}
+              totalCount={allSpots.length}
+              geoStatus={geoStatus}
+              geoMessage={geoMessage}
+              onRequestLocation={handleRequestLocation}
+              onOpenRoulette={() => setRouletteOpen(true)}
+            />
 
-        {/* Main Content: List or Interactive Map */}
-        <section className="mt-4 sm:mt-5" aria-live="polite">
-          {loading && (
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {Array.from({ length: 6 }).map((_, idx) => (
-                <div
-                  key={idx}
-                  className="h-80 animate-pulse rounded-3xl border border-[#E7DEC9] bg-white/70 dark:border-stone-800 dark:bg-stone-900/70"
+            {/* Main Content: List or Interactive Map */}
+            <section className="mt-4 sm:mt-5" aria-live="polite">
+              {loading && (
+                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                  {Array.from({ length: 6 }).map((_, idx) => (
+                    <div
+                      key={idx}
+                      className="h-80 animate-pulse rounded-3xl border border-[#E7DEC9] bg-white/70 dark:border-stone-800 dark:bg-stone-900/70"
+                    />
+                  ))}
+                </div>
+              )}
+
+              {!loading && error && (
+                <div className="rounded-3xl border border-rose-200 bg-rose-50 p-6 text-center text-sm text-rose-800 dark:border-rose-900 dark:bg-rose-950/50 dark:text-rose-200">
+                  {error}
+                </div>
+              )}
+
+              {!loading && !error && viewMode === 'list' && (
+                <SpotGrid
+                  spots={filteredSpots}
+                  bookmarkedIds={bookmarkedIds}
+                  loadingSpotId={loadingSpotId}
+                  onRefreshGoogle={handleCardRefreshGoogle}
+                  onToggleBookmark={toggleBookmark}
+                  onSelectSpot={(s) => setSelectedSpotId(s.id)}
+                  onResetFilters={handleResetFilters}
                 />
-              ))}
-            </div>
-          )}
+              )}
 
-          {!loading && error && (
-            <div className="rounded-3xl border border-rose-200 bg-rose-50 p-6 text-center text-sm text-rose-800 dark:border-rose-900 dark:bg-rose-950/50 dark:text-rose-200">
-              {error}
-            </div>
-          )}
-
-          {!loading && !error && viewMode === 'list' && (
-            <SpotGrid
-              spots={filteredSpots}
-              bookmarkedIds={bookmarkedIds}
-              loadingSpotId={loadingSpotId}
-              onRefreshGoogle={handleCardRefreshGoogle}
-              onToggleBookmark={toggleBookmark}
-              onSelectSpot={(s) => setSelectedSpotId(s.id)}
-              onResetFilters={handleResetFilters}
-            />
-          )}
-
-          {!loading && !error && viewMode === 'map' && (
-            <SpotMap
-              spots={filteredSpots}
-              userLocation={coords}
-              bookmarkedIds={bookmarkedIds}
-              onToggleBookmark={toggleBookmark}
-              onSelectSpot={(s) => setSelectedSpotId(s.id)}
-            />
-          )}
-        </section>
+              {!loading && !error && viewMode === 'map' && (
+                <SpotMap
+                  spots={filteredSpots}
+                  userLocation={coords}
+                  bookmarkedIds={bookmarkedIds}
+                  onToggleBookmark={toggleBookmark}
+                  onSelectSpot={(s) => setSelectedSpotId(s.id)}
+                />
+              )}
+            </section>
+          </>
+        )}
       </main>
 
       {/* Editorial Footer */}

@@ -18,6 +18,9 @@ const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'
 const CURATED_PATH = path.join(ROOT_DIR, 'data/spots-curated.json');
 const GOV_PATH = path.join(ROOT_DIR, 'data/spots-gov.json');
 const PUBLIC_OUT_PATH = path.join(ROOT_DIR, 'dist/data/spots.json');
+const EVENTS_CURATED_PATH = path.join(ROOT_DIR, 'data/events-curated.json');
+const EVENTS_GOV_PATH = path.join(ROOT_DIR, 'data/events-gov.json');
+const EVENTS_OUT_PATH = path.join(ROOT_DIR, 'dist/data/events.json');
 
 function normalizeName(name) {
   return String(name ?? '')
@@ -253,7 +256,73 @@ export function buildMergedCatalog({ writeToDisk = false, quiet = false } = {}) 
   return { payload, version };
 }
 
+export function buildMergedEventsCatalog({ writeToDisk = false, quiet = false } = {}) {
+  const curatedRaw = safeReadJson(EVENTS_CURATED_PATH, { updatedAt: '', events: [] });
+  const govRaw = safeReadJson(EVENTS_GOV_PATH, { updatedAt: '', events: [] });
+
+  const curatedList = Array.isArray(curatedRaw.events) ? curatedRaw.events : [];
+  const govList = Array.isArray(govRaw.events) ? govRaw.events : [];
+
+  const seen = new Set();
+  const merged = [];
+
+  for (const evt of curatedList) {
+    if (!evt?.title || !evt?.startDate) continue;
+    const key = `${evt.city}:${normalizeName(evt.title)}:${evt.startDate}`;
+    seen.add(key);
+    merged.push({
+      ...evt,
+      isCurated: true,
+    });
+  }
+
+  for (const evt of govList) {
+    if (!evt?.title || !evt?.startDate) continue;
+    const key = `${evt.city}:${normalizeName(evt.title)}:${evt.startDate}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    merged.push({
+      ...evt,
+      isCurated: false,
+    });
+  }
+
+  const catOrder = { 親子活動: 0, 節慶市集: 1, 展覽: 2 };
+  merged.sort((a, b) => {
+    if (a.isCurated !== b.isCurated) return a.isCurated ? -1 : 1;
+    const ca = catOrder[a.category] ?? 9;
+    const cb = catOrder[b.category] ?? 9;
+    if (ca !== cb) return ca - cb;
+    return String(a.startDate).localeCompare(String(b.startDate));
+  });
+
+  const payload = {
+    generatedAt: new Date().toISOString(),
+    curatedUpdatedAt: curatedRaw.updatedAt || '',
+    govUpdatedAt: govRaw.updatedAt || '',
+    totalCount: merged.length,
+    events: merged,
+  };
+
+  const json = JSON.stringify(payload);
+  const version = crypto.createHash('sha256').update(json).digest('hex').slice(0, 10);
+
+  if (writeToDisk) {
+    fs.mkdirSync(path.dirname(EVENTS_OUT_PATH), { recursive: true });
+    fs.writeFileSync(EVENTS_OUT_PATH, json, 'utf8');
+  }
+
+  if (!quiet) {
+    console.log(
+      `[merge-catalog] Merged ${payload.totalCount} events (${curatedList.length} curated + ${merged.length - curatedList.length} gov), version=${version}`,
+    );
+  }
+
+  return { payload, version };
+}
+
 // 直接執行 CLI 時跑一次驗證與輸出
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   buildMergedCatalog({ writeToDisk: true, quiet: false });
+  buildMergedEventsCatalog({ writeToDisk: true, quiet: false });
 }

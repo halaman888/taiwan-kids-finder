@@ -10,6 +10,7 @@
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "sync:gov": "node scripts/sync-gov-data.mjs",
+    "sync:events": "node scripts/sync-events-data.mjs",
     "catalog:merge": "node scripts/merge-catalog.mjs",
     "deploy": "npm run build && wrangler deploy"
   },

@@ -81,7 +81,41 @@ export type QuickTagKey = 'rainy' | 'free' | 'stroller' | 'nursing' | 'parking';
 
 export type AgeFilterKey = '0-3' | '3-6' | '7+';
 
-export type ViewMode = 'list' | 'map';
+export type ViewMode = 'list' | 'map' | 'events';
+
+export type EventCategory = '親子活動' | '展覽' | '節慶市集';
+
+export interface FamilyEvent {
+  id: string;
+  title: string;
+  category: EventCategory;
+  city: string;
+  district: string;
+  venue: string;
+  address: string;
+  lat: number | null;
+  lng: number | null;
+  startDate: string; // YYYY-MM-DD
+  endDate: string; // YYYY-MM-DD
+  sessions: string[]; // Optional specific YYYY-MM-DD show dates
+  timeText: string;
+  priceInfo: string;
+  isFree: boolean;
+  organizer: string;
+  description: string;
+  imageUrl: string;
+  eventUrl: string;
+  source: string;
+  isCurated?: boolean;
+}
+
+export interface EventsCatalogPayload {
+  generatedAt: string;
+  curatedUpdatedAt: string;
+  govUpdatedAt: string;
+  totalCount: number;
+  events: FamilyEvent[];
+}
 
 export type TaiwanRegion = '全部' | '北部' | '中部' | '南部' | '東部' | '離島';
 
