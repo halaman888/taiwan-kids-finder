@@ -250,44 +250,26 @@ export function EventsExplorer({
   const next180EndIso = useMemo(() => addDaysIso(todayIso, 179), [todayIso]);
 
   const [preset, setPreset] = useState<DatePreset>('today');
-  const [selectedDate, setSelectedDate] = useState<string>(todayIso);
+  const [rangeStart, setRangeStart] = useState<string>(todayIso);
+  const [rangeEnd, setRangeEnd] = useState<string>(todayIso);
   const [category, setCategory] = useState<'全部' | EventCategory>('全部');
   const [onlyFree, setOnlyFree] = useState(false);
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
 
   const allEvents = catalog?.events ?? [];
 
-  const isRangePreset =
-    preset === 'next7' || preset === 'next30' || preset === 'next90' || preset === 'next180';
-  const activeDateForMatch = isRangePreset ? null : selectedDate;
+  const isSingleDaySelection = rangeStart === rangeEnd;
+  const activeDateForMatch = isSingleDaySelection ? rangeStart : null;
 
   // Compute city counts for the selected date / range so dropdown shows live numbers!
   const dateFilteredEvents = useMemo(() => {
     return allEvents.filter((evt) => {
-      if (preset === 'next7') {
-        return eventOccursInRange(evt, todayIso, next7EndIso);
+      if (rangeStart === rangeEnd) {
+        return eventOccursOnDate(evt, rangeStart);
       }
-      if (preset === 'next30') {
-        return eventOccursInRange(evt, todayIso, next30EndIso);
-      }
-      if (preset === 'next90') {
-        return eventOccursInRange(evt, todayIso, next90EndIso);
-      }
-      if (preset === 'next180') {
-        return eventOccursInRange(evt, todayIso, next180EndIso);
-      }
-      return eventOccursOnDate(evt, selectedDate);
+      return eventOccursInRange(evt, rangeStart, rangeEnd);
     });
-  }, [
-    allEvents,
-    preset,
-    selectedDate,
-    todayIso,
-    next7EndIso,
-    next30EndIso,
-    next90EndIso,
-    next180EndIso,
-  ]);
+  }, [allEvents, rangeStart, rangeEnd]);
 
   const cityCounts = useMemo(() => {
     const map = new Map<string, number>();
@@ -325,102 +307,152 @@ export function EventsExplorer({
 
   useEffect(() => {
     setVisibleCount(PAGE_SIZE);
-  }, [preset, selectedDate, city, category, onlyFree, query]);
+  }, [rangeStart, rangeEnd, city, category, onlyFree, query]);
 
   const applyPreset = (nextPreset: DatePreset) => {
     setPreset(nextPreset);
-    if (nextPreset === 'today') setSelectedDate(todayIso);
-    else if (nextPreset === 'tomorrow') setSelectedDate(tomorrowIso);
-    else if (nextPreset === 'saturday') setSelectedDate(saturdayIso);
-    else if (nextPreset === 'sunday') setSelectedDate(sundayIso);
+    if (nextPreset === 'today') {
+      setRangeStart(todayIso);
+      setRangeEnd(todayIso);
+    } else if (nextPreset === 'tomorrow') {
+      setRangeStart(tomorrowIso);
+      setRangeEnd(tomorrowIso);
+    } else if (nextPreset === 'saturday') {
+      setRangeStart(saturdayIso);
+      setRangeEnd(saturdayIso);
+    } else if (nextPreset === 'sunday') {
+      setRangeStart(sundayIso);
+      setRangeEnd(sundayIso);
+    } else if (nextPreset === 'next7') {
+      setRangeStart(todayIso);
+      setRangeEnd(next7EndIso);
+    } else if (nextPreset === 'next30') {
+      setRangeStart(todayIso);
+      setRangeEnd(next30EndIso);
+    } else if (nextPreset === 'next90') {
+      setRangeStart(todayIso);
+      setRangeEnd(next90EndIso);
+    } else if (nextPreset === 'next180') {
+      setRangeStart(todayIso);
+      setRangeEnd(next180EndIso);
+    }
   };
 
-  const handleDateInputChange = (val: string) => {
+  const detectMatchingPreset = (start: string, end: string): DatePreset => {
+    if (start === todayIso && end === todayIso) return 'today';
+    if (start === tomorrowIso && end === tomorrowIso) return 'tomorrow';
+    if (start === saturdayIso && end === saturdayIso) return 'saturday';
+    if (start === sundayIso && end === sundayIso) return 'sunday';
+    if (start === todayIso && end === next7EndIso) return 'next7';
+    if (start === todayIso && end === next30EndIso) return 'next30';
+    if (start === todayIso && end === next90EndIso) return 'next90';
+    if (start === todayIso && end === next180EndIso) return 'next180';
+    return 'custom';
+  };
+
+  const handleStartDateChange = (val: string) => {
     if (!val) return;
-    setSelectedDate(val);
-    if (val === todayIso) setPreset('today');
-    else if (val === tomorrowIso) setPreset('tomorrow');
-    else if (val === saturdayIso) setPreset('saturday');
-    else if (val === sundayIso) setPreset('sunday');
-    else setPreset('custom');
+    const nextEnd = val > rangeEnd ? val : rangeEnd;
+    setRangeStart(val);
+    setRangeEnd(nextEnd);
+    setPreset(detectMatchingPreset(val, nextEnd));
+  };
+
+  const handleEndDateChange = (val: string) => {
+    if (!val) return;
+    const nextStart = val < rangeStart ? val : rangeStart;
+    setRangeStart(nextStart);
+    setRangeEnd(val);
+    setPreset(detectMatchingPreset(nextStart, val));
   };
 
   const rangeTitleLabel =
-    preset === 'next7'
-      ? `未來 7 天（${formatShortDate(todayIso)}–${formatShortDate(next7EndIso)}）`
-      : preset === 'next30'
-        ? `近 1 個月（${formatShortDate(todayIso)}–${formatShortDate(next30EndIso)}）`
-        : preset === 'next90'
-          ? `近 1 季（${formatShortDate(todayIso)}–${formatShortDate(next90EndIso)}）`
-          : preset === 'next180'
-            ? `近半年（${formatShortDate(todayIso)}–${formatShortDate(next180EndIso)}）`
-            : formatFriendlyDateWithWeekday(selectedDate);
+    rangeStart === rangeEnd
+      ? formatFriendlyDateWithWeekday(rangeStart)
+      : preset === 'next7'
+        ? `近 7 天（${formatShortDate(rangeStart)}–${formatShortDate(rangeEnd)}）`
+        : preset === 'next30'
+          ? `近 1 個月（${formatShortDate(rangeStart)}–${formatShortDate(rangeEnd)}）`
+          : preset === 'next90'
+            ? `近 1 季（${formatShortDate(rangeStart)}–${formatShortDate(rangeEnd)}）`
+            : preset === 'next180'
+              ? `近半年（${formatShortDate(rangeStart)}–${formatShortDate(rangeEnd)}）`
+              : `${formatShortDate(rangeStart)} – ${formatShortDate(rangeEnd)}`;
 
   const visibleEvents = filteredEvents.slice(0, visibleCount);
   const remaining = filteredEvents.length - visibleEvents.length;
 
   return (
     <div className="space-y-4">
-      {/* Compact Date + City + Category Filter Card */}
+      {/* Compact Date Range + City + Category Filter Card */}
       <section
-        aria-label="當日親子活動日期與縣市篩選"
+        aria-label="親子活動時間範圍與縣市篩選"
         className="rounded-2xl border border-[#E7DEC9] bg-white/95 p-3 shadow-xs shadow-stone-900/5 sm:rounded-3xl sm:p-4 dark:border-stone-800 dark:bg-[#1E1C19]"
       >
-        {/* Row 1: Quick Date Presets + Native Date Picker */}
-        <div className="flex flex-wrap items-center gap-2">
-          <div className="no-scrollbar flex flex-1 items-center gap-1.5 overflow-x-auto pb-0.5">
-            {(
-              [
-                ['today', `今天 ${formatShortDate(todayIso)}`],
-                ['tomorrow', `明天 ${formatShortDate(tomorrowIso)}`],
-                ['saturday', `週六 ${formatShortDate(saturdayIso)}`],
-                ['sunday', `週日 ${formatShortDate(sundayIso)}`],
-                ['next7', '近 7 天'],
-                ['next30', '近 1 個月'],
-                ['next90', '近 1 季'],
-                ['next180', '近半年'],
-              ] as Array<[DatePreset, string]>
-            ).map(([key, label]) => {
-              const active = preset === key;
-              return (
-                <button
-                  key={key}
-                  id={`event-date-preset-${key}`}
-                  type="button"
-                  onClick={() => applyPreset(key)}
-                  className={`shrink-0 rounded-full px-3 py-1.5 text-xs font-semibold transition ${
-                    active
-                      ? 'bg-[#E86A33] text-white shadow-2xs'
-                      : 'bg-[#F3EDE2] text-stone-700 hover:bg-[#E7DEC9] dark:bg-stone-800 dark:text-stone-300'
-                  }`}
-                >
-                  {label}
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Native Calendar Date Picker */}
-          <label className="relative inline-flex shrink-0 items-center">
-            <CalendarDays className="pointer-events-none absolute left-2.5 h-3.5 w-3.5 text-[#2C6E58] dark:text-emerald-400" />
-            <input
-              id="event-date-input"
-              type="date"
-              aria-label="自選活動日期"
-              value={selectedDate}
-              min={todayIso}
-              onChange={(e) => handleDateInputChange(e.target.value)}
-              className={`rounded-xl border py-1.5 pl-8 pr-2.5 text-xs font-semibold transition focus:border-[#E86A33] focus:outline-none sm:rounded-full ${
-                preset === 'custom'
-                  ? 'border-[#E86A33] bg-orange-50 text-orange-900 dark:bg-orange-950/50 dark:text-orange-200'
-                  : 'border-[#DFD5C0] bg-[#FAF7F2] text-stone-800 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-100'
-              }`}
-            />
-          </label>
+        {/* Row 1: Quick Date Presets */}
+        <div className="no-scrollbar flex items-center gap-1.5 overflow-x-auto pb-0.5">
+          {(
+            [
+              ['today', `今天 ${formatShortDate(todayIso)}`],
+              ['tomorrow', `明天 ${formatShortDate(tomorrowIso)}`],
+              ['saturday', `週六 ${formatShortDate(saturdayIso)}`],
+              ['sunday', `週日 ${formatShortDate(sundayIso)}`],
+              ['next7', '近 7 天'],
+              ['next30', '近 1 個月'],
+              ['next90', '近 1 季'],
+              ['next180', '近半年'],
+            ] as Array<[DatePreset, string]>
+          ).map(([key, label]) => {
+            const active = preset === key;
+            return (
+              <button
+                key={key}
+                id={`event-date-preset-${key}`}
+                type="button"
+                onClick={() => applyPreset(key)}
+                className={`shrink-0 rounded-full px-3 py-1.5 text-xs font-semibold transition ${
+                  active
+                    ? 'bg-[#E86A33] text-white shadow-2xs'
+                    : 'bg-[#F3EDE2] text-stone-700 hover:bg-[#E7DEC9] dark:bg-stone-800 dark:text-stone-300'
+                }`}
+              >
+                {label}
+              </button>
+            );
+          })}
         </div>
 
-        {/* Row 2: City Dropdown + Event Category + Free Toggle */}
+        {/* Row 2: Custom Date Range Picker (Start Date ~ End Date) + City Selector */}
         <div className="mt-2.5 flex flex-wrap items-center gap-2">
+          <div
+            className={`flex w-full items-center gap-1.5 rounded-xl border px-2.5 py-1.5 sm:w-auto sm:rounded-full ${
+              preset === 'custom'
+                ? 'border-[#E86A33] bg-orange-50/70 dark:border-[#E86A33]/70 dark:bg-orange-950/35'
+                : 'border-[#DFD5C0] bg-[#FAF7F2] dark:border-stone-700 dark:bg-stone-900'
+            }`}
+          >
+            <CalendarDays className="h-3.5 w-3.5 shrink-0 text-[#2C6E58] dark:text-emerald-400" />
+            <input
+              id="event-date-start"
+              type="date"
+              aria-label="活動開始日期"
+              value={rangeStart}
+              min={todayIso}
+              onChange={(e) => handleStartDateChange(e.target.value)}
+              className="min-w-0 flex-1 bg-transparent text-xs font-semibold text-stone-800 focus:outline-none sm:flex-initial dark:text-stone-100"
+            />
+            <span className="shrink-0 text-xs font-medium text-stone-400">至</span>
+            <input
+              id="event-date-end"
+              type="date"
+              aria-label="活動結束日期"
+              value={rangeEnd}
+              min={rangeStart}
+              onChange={(e) => handleEndDateChange(e.target.value)}
+              className="min-w-0 flex-1 bg-transparent text-xs font-semibold text-stone-800 focus:outline-none sm:flex-initial dark:text-stone-100"
+            />
+          </div>
+
           <div className="relative flex min-w-[148px] flex-1 items-center sm:flex-initial sm:min-w-[170px]">
             <MapPin className="pointer-events-none absolute left-3 h-4 w-4 text-[#E86A33]" />
             <select
