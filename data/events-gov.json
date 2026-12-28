@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-28T09:48:27.370Z",
+  "updatedAt": "2026-12-28T21:28:37.934Z",
   "sources": {
-    "cultureFamily": 34,
+    "cultureFamily": 33,
     "cultureExhibition": 230,
     "tourism7778": 119,
     "tdxActivity": 0
   },
-  "totalCount": 378,
+  "totalCount": 377,
   "events": [
     {
       "id": "evt-culture-family-d08cecd51a",
@@ -528,30 +528,6 @@
       "description": "宜蘭縣親子活動，歡迎親子一同參與。",
       "imageUrl": "",
       "eventUrl": "https://www.opentix.life/program/2125435012744892417",
-      "source": "culture-family"
-    },
-    {
-      "id": "evt-culture-family-1387bb9a61",
-      "title": "傻豆騎士系列-「遙遠的美好時光」",
-      "category": "親子活動",
-      "city": "臺中市",
-      "district": "太平區",
-      "venue": "臺中市屯區藝文中心演藝廳",
-      "address": "臺中市太平區光華里大興路201號",
-      "lat": null,
-      "lng": null,
-      "startDate": "2027-01-23",
-      "endDate": "2027-01-23",
-      "sessions": [
-        "2027-01-23"
-      ],
-      "timeText": "14:30 起",
-      "priceInfo": "900、800、650、300",
-      "isFree": false,
-      "organizer": "年代",
-      "description": "臺中市親子活動，歡迎親子一同參與。",
-      "imageUrl": "",
-      "eventUrl": "https://ticket.com.tw/Application/UTK02/UTK0201_.aspx?PRODUCT_ID=P1IZW53R",
       "source": "culture-family"
     },
     {
