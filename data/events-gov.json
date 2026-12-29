@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-28T21:28:37.934Z",
+  "updatedAt": "2026-12-29T21:29:44.164Z",
   "sources": {
     "cultureFamily": 33,
-    "cultureExhibition": 230,
-    "tourism7778": 119,
+    "cultureExhibition": 229,
+    "tourism7778": 120,
     "tdxActivity": 0
   },
   "totalCount": 377,
@@ -252,7 +252,7 @@
       "source": "tourism-7778"
     },
     {
-      "id": "evt-culture-family-8670220b54",
+      "id": "evt-culture-family-5bdfc4110e",
       "title": "科博館《古代人說故事》南屯山仔腳遺址出土的鐵刀首亮相!",
       "category": "親子活動",
       "city": "臺中市",
@@ -261,10 +261,10 @@
       "address": "臺中市40453 臺中市北區館前路一號",
       "lat": 24.157234,
       "lng": 120.66606,
-      "startDate": "2026-12-29",
+      "startDate": "2026-12-30",
       "endDate": "2028-12-31",
       "sessions": [
-        "2026-12-29"
+        "2026-12-30"
       ],
       "timeText": "09:00 起",
       "priceInfo": "全票100元，半票70元。",
@@ -3238,6 +3238,28 @@
       "source": "tourism-7778"
     },
     {
+      "id": "evt-t7778-22203900c4",
+      "title": "2027 野柳石光-夜訪女王",
+      "category": "節慶市集",
+      "city": "新北市",
+      "district": "",
+      "venue": "野柳地質公園",
+      "address": "野柳地質公園",
+      "lat": 25.20476,
+      "lng": 121.6896,
+      "startDate": "2027-06-28",
+      "endDate": "2027-07-12",
+      "sessions": [],
+      "timeText": "依活動官網公告",
+      "priceInfo": "依現場公告為主",
+      "isFree": false,
+      "organizer": "交通部觀光署",
+      "description": "野柳地質公園因獨特地質景觀與優質遊憩品質享譽國際，每年吸引大量國際旅客到訪，更受到國際媒體相繼報導，美國CNN曾譽為媲美太空以及獲選亞洲十大熱門打卡點。「野柳石光-夜訪女王」以夜間觀賞奇石地景，營造野柳夜間浪漫光環境為活動主軸，規劃具主題故事之光影互動及特效，搭配日間藝文表演、環境教育、地景保育課程等系列活動。",
+      "imageUrl": "https://www.taiwan.net.tw/att/event/28b224d4-c97e-4dd5-80a2-c85487088ef6.jpg",
+      "eventUrl": "https://www.northguan-nsa.gov.tw/user/article.aspx?Lang=1&sno=04008941",
+      "source": "tourism-7778"
+    },
+    {
       "id": "evt-culture-exhibition-44766f197c",
       "title": "科博館《大地瑰寶》礦物常設展",
       "category": "展覽",
@@ -4973,28 +4995,6 @@
       "description": "基隆市文化觀光局與雞籠文史協進會共同推動的「仁愛區庶民記憶採集計畫」歷經數月口述訪談、資料彙整與內容研究後，以成果特展《一店一時代》呈現給市民。邀請市民一同走進仁愛區的生活史場景，感受城市記憶的深厚底蘊與情感溫度。 仁愛區作為基隆最早發展的商業與生活重心，街區內老店林立、世代傳承，它們的日常即是城市記憶的核心。本次特展以最完整的方式呈現計畫成果，包括 12 家老店的口述歷史、記憶徵集活動、專題講座、城市走讀與劇場導覽等內容。江義隆號、順利商店、隆成商行、東明中藥行、新裕益行、",
       "imageUrl": "",
       "eventUrl": "",
-      "source": "culture-exhibition"
-    },
-    {
-      "id": "evt-culture-exhibition-e3070599b5",
-      "title": "2026年1月【詔安客家文化館-常設展-雲林詔安客主題展示館】",
-      "category": "展覽",
-      "city": "雲林縣",
-      "district": "崙背鄉",
-      "venue": "詔安客家文化館",
-      "address": "雲林縣崙背鄉民生路28之8號",
-      "lat": 23.76803,
-      "lng": 120.355896,
-      "startDate": "2026-01-01",
-      "endDate": "2026-12-29",
-      "sessions": [],
-      "timeText": "08:30 起",
-      "priceInfo": "免費入場",
-      "isFree": true,
-      "organizer": "雲林縣政府文化觀光處",
-      "description": "常設展 / 雲林詔安客主題展示館 1/1（四）～12/29（日） 地點：1、2 樓展區 如需導覽，請在一週前提出申請，相關規定請參考詔安客家文化館預約導覽申請。◎活動詳情可搜尋「詔安客家文化館」官方網站與粉絲專頁。",
-      "imageUrl": "",
-      "eventUrl": "https://www.facebook.com/profile.php?id=100064895912386",
       "source": "culture-exhibition"
     },
     {
